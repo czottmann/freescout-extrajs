@@ -74,7 +74,7 @@ class ExtraJSServiceProvider extends ServiceProvider
             function ($sections) {
                 $sections[EXTRAJS_MODULE] = [
                     "title" => __("Extra JS"),
-                    "icon" => "code",
+                    "icon" => "console",
                     "order" => 400,
                 ];
                 return $sections;
