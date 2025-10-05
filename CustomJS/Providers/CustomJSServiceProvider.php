@@ -103,14 +103,16 @@ class CustomJSServiceProvider extends ServiceProvider
 
         // Inject custom JavaScript into pages (excluding settings pages)
         \Eventy::addAction(
-            "javascript",
+            "layout.body_bottom",
             function () {
                 // Don't inject on settings pages
                 if (strpos(request()->path(), "app-settings") === false) {
                     $custom_code = \Option::get("customjs.custom_code", "");
 
                     if (!empty($custom_code)) {
-                        echo $custom_code;
+                        echo '<script type="text/javascript">' . "\n";
+                        echo $custom_code . "\n";
+                        echo '</script>';
                     }
                 }
             },
