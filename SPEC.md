@@ -1,11 +1,11 @@
-# Custom JS Module for FreeScout
+# ExtraJS Module for FreeScout
 
 A minimal FreeScout module that allows administrators to inject custom
 JavaScript code into all pages.
 
 ## Scope
 
-The plugin is called "Custom JS", and its purpose is to allow the FreeScout
+The plugin is called "ExtraJS", and its purpose is to allow the FreeScout
 instance admin to define a block of custom JS which will be injected into the
 page in a `<script>` tag at the end of the HTML page.
 
@@ -29,7 +29,7 @@ The resulting code should be the bare minimum.
 ### Implemented Features
 
 1. **Settings Sidebar Integration**
-   - Added "Custom JS" entry to Settings sidebar using `settings.sections`
+   - Added "ExtraJS" entry to Settings sidebar using `settings.sections`
      filter
    - Icon: code (Glyphicon)
    - Order: 400
@@ -44,18 +44,8 @@ The resulting code should be the bare minimum.
 3. **JavaScript Injection**
    - Hooks into `javascript` action
    - Injects stored code on all pages except `/app-settings/*`
-   - Code stored in options table as `customjs.custom_code`
+   - Code stored in options table as `extrajs.custom_code`
 
-4. **Module Structure**
-   - `CustomJS/Providers/CustomJSServiceProvider.php` - Main service provider
-     with Eventy hooks
-   - `CustomJS/Resources/views/settings.blade.php` - Settings form view
-   - `CustomJS/Config/config.php` - Default configuration
-   - `CustomJS/module.json` - Module metadata
-   - `CustomJS/composer.json` - Autoload configuration
-   - `CustomJS/README.md` - Installation and usage documentation
-
-### Key Implementation Details
 
 - Uses FreeScout's Eventy hook system for all integrations
 - No custom routes or controllers needed (uses built-in SettingsController)

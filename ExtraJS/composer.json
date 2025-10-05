@@ -1,5 +1,5 @@
 {
-  "name": "freescout/customjs",
+  "name": "freescout/extrajs",
   "description": "Allows admins to inject custom JavaScript code into FreeScout pages",
   "type": "library",
   "license": "MIT",
@@ -12,14 +12,14 @@
   "extra": {
     "laravel": {
       "providers": [
-        "Modules\\CustomJS\\Providers\\CustomJSServiceProvider"
+        "Modules\\ExtraJS\\Providers\\ExtraJSServiceProvider"
       ],
       "aliases": {}
     }
   },
   "autoload": {
     "psr-4": {
-      "Modules\\CustomJS\\": ""
+      "Modules\\ExtraJS\\": ""
     }
   }
 }

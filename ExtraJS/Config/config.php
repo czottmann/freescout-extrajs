@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'name' => 'CustomJS',
+    'name' => 'ExtraJS',
     'options' => [
         'custom_code' => ['default' => ''],
     ],

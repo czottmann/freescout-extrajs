@@ -1,6 +1,6 @@
 {
-  "name": "Custom JS",
-  "alias": "customjs",
+  "name": "Extra JS",
+  "alias": "extrajs",
   "description": "Allows admins to inject custom JavaScript code into FreeScout pages",
   "version": "1.0.0",
   "detailsUrl": "",
@@ -8,5 +8,5 @@
   "authorUrl": "https://zottmann.dev",
   "license": "MIT",
   "active": 1,
-  "providers": ["Modules\\CustomJS\\Providers\\CustomJSServiceProvider"]
+  "providers": ["Modules\\ExtraJS\\Providers\\ExtraJSServiceProvider"]
 }

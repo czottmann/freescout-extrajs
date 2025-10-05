@@ -1,21 +1,21 @@
 <form class="form-horizontal margin-top" method="POST" action="">
     {{ csrf_field() }}
 
-    <div class="form-group{{ $errors->has('settings.customjs.custom_code') ? ' has-error' : '' }}">
+    <div class="form-group{{ $errors->has('settings.extrajs.custom_code') ? ' has-error' : '' }}">
         <label for="custom_code" class="col-sm-2 control-label">{{ __('Custom JavaScript Code') }}</label>
 
         <div class="col-sm-10">
             <textarea
                 id="custom_code"
                 class="form-control"
-                name="settings[customjs.custom_code]"
+                name="settings[extrajs.custom_code]"
                 rows="15"
-                placeholder="console.log('Hello from Custom JS');"
-            >{{ old('settings.customjs.custom_code', $settings['customjs.custom_code'] ?? '') }}</textarea>
+                placeholder="console.log('Hello from Extra JS');"
+            >{{ old('settings.extrajs.custom_code', $settings['extrajs.custom_code'] ?? '') }}</textarea>
 
-            @if ($errors->has('settings.customjs.custom_code'))
+            @if ($errors->has('settings.extrajs.custom_code'))
                 <span class="help-block">
-                    <strong>{{ $errors->first('settings.customjs.custom_code') }}</strong>
+                    <strong>{{ $errors->first('settings.extrajs.custom_code') }}</strong>
                 </span>
             @endif
 

@@ -1,4 +1,4 @@
-# FreeScout Custom JS Module
+# FreeScout Extra JS Module
 
 A minimal FreeScout module that allows administrators to inject custom
 JavaScript code into all FreeScout pages.
@@ -19,17 +19,17 @@ JavaScript code into all FreeScout pages.
 
 1. **Copy the module to FreeScout**
 
-   Copy the `CustomJS` directory into your FreeScout installation's `Modules`
+   Copy the `ExtraJS` directory into your FreeScout installation's `Modules`
    directory:
 
    ```bash
-   cp -r CustomJS /path/to/freescout/Modules/
+   cp -r ExtraJS /path/to/freescout/Modules/
    ```
 
    Or via SFTP:
 
    ```bash
-   scp -r CustomJS root@your-server:/path/to/freescout/Modules/
+   scp -r ExtraJS root@your-server:/path/to/freescout/Modules/
    ```
 
 2. **Set permissions**
@@ -37,19 +37,19 @@ JavaScript code into all FreeScout pages.
    Ensure the module has the correct ownership:
 
    ```bash
-   chown -R www-data:www-data /path/to/freescout/Modules/CustomJS/
+   chown -R www-data:www-data /path/to/freescout/Modules/ExtraJS/
    ```
 
 3. **Activate the module**
 
    - Log in to FreeScout as an administrator
    - Navigate to **Manage** > **Modules**
-   - Find **Custom JS** in the list
+   - Find **Extra JS** in the list
    - Click **Activate**
 
 ## Usage
 
-1. Navigate to the settings page at `/app-settings/customjs`
+1. Navigate to the settings page at `/app-settings/extrajs`
 2. Enter your custom JavaScript code in the textarea
 3. Click **Save**
 
@@ -60,7 +60,7 @@ settings pages.
 
 ```javascript
 // Add a custom notification
-console.log("Custom JS module is active");
+console.log("Extra JS module is active");
 
 // Modify page elements with jQuery
 $(document).ready(function () {
@@ -79,7 +79,7 @@ $('[title="New Conversation"]').attr(
 The module uses FreeScout's Eventy action/filter system to inject JavaScript:
 
 1. Custom JS code is stored in the options table via
-   `\Option::set('customjs.custom_code', $code)`
+   `\Option::set('extrajs.custom_code', $code)`
 2. The ServiceProvider hooks into the `javascript` action
 3. On page load, the hook checks if the current path is not a settings page
 4. If valid, it outputs the stored custom JS code
@@ -88,15 +88,11 @@ The module uses FreeScout's Eventy action/filter system to inject JavaScript:
 ## File Structure
 
 ```
-CustomJS/
+ExtraJS/
 ├── Config/
 │   └── config.php              # Module configuration
-├── Http/
-│   ├── Controllers/
-│   │   └── CustomJSController.php  # Settings controller
-│   └── routes.php              # Route definitions
 ├── Providers/
-│   └── CustomJSServiceProvider.php # Main service provider
+│   └── ExtraJSServiceProvider.php # Main service provider
 ├── Resources/
 │   └── views/
 │       └── settings.blade.php  # Settings page template
@@ -113,7 +109,7 @@ CustomJS/
 3. **JS not injecting**: Check that the module is activated and the code is
    saved
 4. **Permission errors**: Run
-   `chown -R www-data:www-data /path/to/freescout/Modules/CustomJS/`
+   `chown -R www-data:www-data /path/to/freescout/Modules/ExtraJS/`
 
 ## Security Considerations
 
