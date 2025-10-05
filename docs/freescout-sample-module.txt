@@ -1,0 +1,1214 @@
+Directory Structure:
+
+└── ./
+    ├── Config
+    │   └── config.php
+    ├── Database
+    │   └── Seeders
+    │       └── SampleModuleDatabaseSeeder.php
+    ├── Http
+    │   ├── Controllers
+    │   │   └── SampleModuleController.php
+    │   └── routes.php
+    ├── Providers
+    │   └── SampleModuleServiceProvider.php
+    ├── Public
+    │   ├── css
+    │   │   └── style.css
+    │   └── js
+    │       ├── laroute.js
+    │       ├── main.js
+    │       └── vars.js
+    ├── Resources
+    │   └── views
+    │       ├── js
+    │       │   └── vars.blade.php
+    │       └── index.blade.php
+    ├── vendor
+    │   ├── composer
+    │   │   ├── autoload_classmap.php
+    │   │   ├── autoload_namespaces.php
+    │   │   ├── autoload_psr4.php
+    │   │   ├── autoload_real.php
+    │   │   ├── autoload_static.php
+    │   │   └── ClassLoader.php
+    │   ├── rivsen
+    │   │   └── hello-world
+    │   │       ├── src
+    │   │       │   └── Hello.php
+    │   │       ├── readme.md
+    │   │       └── test.php
+    │   └── autoload.php
+    ├── README.md
+    └── start.php
+
+
+
+---
+File: /Config/config.php
+---
+
+<?php
+
+return [
+
+	'some_parameter' => true,
+
+    'options' => [
+        'dashboard_text' => ['default' => __('This text is displayed by SampleModule')],
+    ],
+];
+
+
+
+---
+File: /Database/Seeders/SampleModuleDatabaseSeeder.php
+---
+
+<?php
+
+namespace Modules\SampleModule\Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use Illuminate\Database\Eloquent\Model;
+
+class SampleModuleDatabaseSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     *
+     * @return void
+     */
+    public function run()
+    {
+        Model::unguard();
+
+        // $this->call("OthersTableSeeder");
+    }
+}
+
+
+
+---
+File: /Http/Controllers/SampleModuleController.php
+---
+
+<?php
+
+namespace Modules\SampleModule\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Routing\Controller;
+
+class SampleModuleController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     * @return Response
+     */
+    public function index()
+    {
+        return view('samplemodule::index');
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     * @return Response
+     */
+    public function create()
+    {
+        return view('samplemodule::create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     * @param  Request $request
+     * @return Response
+     */
+    public function store(Request $request)
+    {
+    }
+
+    /**
+     * Show the specified resource.
+     * @return Response
+     */
+    public function show()
+    {
+        return view('samplemodule::show');
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     * @return Response
+     */
+    public function edit()
+    {
+        return view('samplemodule::edit');
+    }
+
+    /**
+     * Update the specified resource in storage.
+     * @param  Request $request
+     * @return Response
+     */
+    public function update(Request $request)
+    {
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     * @return Response
+     */
+    public function destroy()
+    {
+    }
+}
+
+
+
+---
+File: /Http/routes.php
+---
+
+<?php
+
+Route::group(['middleware' => 'web', 'prefix' => 'samplemodule', 'namespace' => 'Modules\SampleModule\Http\Controllers'], function()
+{
+    Route::get('/', ['uses' => 'SampleModuleController@index', 'laroute' => true])->name('samplemodule_index');
+});
+
+
+
+---
+File: /Providers/SampleModuleServiceProvider.php
+---
+
+<?php
+
+namespace Modules\SampleModule\Providers;
+
+use Illuminate\Support\ServiceProvider;
+use Illuminate\Database\Eloquent\Factory;
+
+define('SAMPLE_MODULE', 'samplemodule');
+
+class SampleModuleServiceProvider extends ServiceProvider
+{
+    /**
+     * Indicates if loading of the provider is deferred.
+     *
+     * @var bool
+     */
+    protected $defer = false;
+
+    /**
+     * Boot the application events.
+     *
+     * @return void
+     */
+    public function boot()
+    {
+        $this->registerTranslations();
+        $this->registerConfig();
+        $this->registerViews();
+        $this->registerFactories();
+        $this->loadMigrationsFrom(__DIR__ . '/../Database/Migrations');
+
+        // Sample filter
+        \Eventy::addFilter('dashboard.before', function($value) {
+            return $value.'<p>'.\Module::getOption(SAMPLE_MODULE, 'dashboard_text').'</p>';
+        }, 20, 1);
+
+        // Sample action listener
+        \Eventy::addAction('non_existent_action', function($value) {
+            // Do nothing
+        }, 20, 1);
+
+        // Add module's css file to the application layout
+        \Eventy::addFilter('stylesheets', function($value) {
+            array_push($value, '/modules/'.SAMPLE_MODULE.'/css/style.css');
+            return $value;
+        }, 20, 1);
+
+        // Add script with translated vars
+        \Eventy::addFilter('javascripts', function($value) {
+            array_push($value, '/modules/'.SAMPLE_MODULE.'/js/vars.js');
+            return $value;
+        }, 20, 1);
+
+        // Add routes script
+        \Eventy::addFilter('javascripts', function($value) {
+            array_push($value, '/modules/'.SAMPLE_MODULE.'/js/laroute.js');
+            return $value;
+        }, 20, 1);
+
+        // Add module's JS file to the application layout
+        \Eventy::addFilter('javascripts', function($value) {
+            array_push($value, '/modules/'.SAMPLE_MODULE.'/js/main.js');
+            return $value;
+        }, 20, 1);
+    }
+
+    /**
+     * Register the service provider.
+     *
+     * @return void
+     */
+    public function register()
+    {
+        //
+    }
+
+    /**
+     * Register config.
+     *
+     * @return void
+     */
+    protected function registerConfig()
+    {
+        $this->publishes([
+            __DIR__.'/../Config/config.php' => config_path('samplemodule.php'),
+        ], 'config');
+        $this->mergeConfigFrom(
+            __DIR__.'/../Config/config.php', 'samplemodule'
+        );
+    }
+
+    /**
+     * Register views.
+     *
+     * @return void
+     */
+    public function registerViews()
+    {
+        $viewPath = resource_path('views/modules/samplemodule');
+
+        $sourcePath = __DIR__.'/../Resources/views';
+
+        $this->publishes([
+            $sourcePath => $viewPath
+        ],'views');
+
+        $this->loadViewsFrom(array_merge(array_map(function ($path) {
+            return $path . '/modules/samplemodule';
+        }, \Config::get('view.paths')), [$sourcePath]), 'samplemodule');
+    }
+
+    /**
+     * Register translations.
+     *
+     * @return void
+     */
+    public function registerTranslations()
+    {
+        $langPath = resource_path('lang/modules/samplemodule');
+
+        if (is_dir($langPath)) {
+            $this->loadTranslationsFrom($langPath, 'samplemodule');
+        } else {
+            $this->loadTranslationsFrom(__DIR__ .'/../Resources/lang', 'samplemodule');
+        }
+    }
+
+    /**
+     * Register an additional directory of factories.
+     * @source https://github.com/sebastiaanluca/laravel-resource-flow/blob/develop/src/Modules/ModuleServiceProvider.php#L66
+     */
+    public function registerFactories()
+    {
+        if (! app()->environment('production')) {
+            app(Factory::class)->load(__DIR__ . '/../Database/factories');
+        }
+    }
+
+    /**
+     * Get the services provided by the provider.
+     *
+     * @return array
+     */
+    public function provides()
+    {
+        return [];
+    }
+}
+
+
+
+---
+File: /Public/css/style.css
+---
+
+/**
+ * Sample mudule styles
+ */
+
+
+
+
+---
+File: /Public/js/laroute.js
+---
+
+(function () {
+    var module_routes = [
+    {
+        "uri": "samplemodule",
+        "name": "samplemodule_index"
+    }
+];
+
+    if (typeof(laroute) != "undefined") {
+        laroute.add_routes(module_routes);
+    } else {
+        contole.log('laroute not initialized, can not add module routes:');
+        contole.log(module_routes);
+    }
+})();
+
+
+---
+File: /Public/js/main.js
+---
+
+/**
+ * Sample module JavaScript file.
+ */
+
+
+---
+File: /Public/js/vars.js
+---
+
+if (typeof(Vars) == "undefined") {
+	Vars = {};
+}
+var ModuleVars = {
+    hello_world: true
+};
+Vars = $.extend(ModuleVars, Vars);
+
+
+if (typeof(LangMessages) == "undefined") {
+	LangMessages = {};
+}
+	var locale_messages = {
+        
+        "hello_world": "Hello World!"
+	};
+
+   	if (typeof(LangMessages["en.messages"]) == "undefined") {
+		LangMessages["en.messages"] = {};
+	}
+	LangMessages["en.messages"] = $.extend(locale_messages, LangMessages["en.messages"]);
+
+(function () {
+	if (typeof(Lang) == "undefined") {
+    	Lang = new Lang();
+    }
+    Lang.setMessages(LangMessages);
+})();
+
+
+---
+File: /Resources/views/js/vars.blade.php
+---
+
+{{-- 
+    Languages strings and custom variables passed to JS.
+    After changing this file make sure to run:
+        php artisan freescout:module-build
+--}}
+
+{{-- Global vars for JS --}}
+if (typeof(Vars) == "undefined") {
+	Vars = {};
+}
+var ModuleVars = {
+    hello_world: true
+};
+Vars = $.extend(ModuleVars, Vars);
+
+{{-- 
+    Localized JS strings.
+    Usage:
+        Lang.get('messages.ajax_error');
+        Lang.get('messages.ajax_error', { name: 'Joe' });
+--}}
+if (typeof(LangMessages) == "undefined") {
+	LangMessages = {};
+}
+@foreach ($locales as $locale)
+	var locale_messages = {
+        {{-- Add here strings which you need to be translated in JS--}}
+        "hello_world": "{{ __("Hello World!") }}"
+	};
+
+   	if (typeof(LangMessages["{{ $locale }}.messages"]) == "undefined") {
+		LangMessages["{{ $locale }}.messages"] = {};
+	}
+	LangMessages["{{ $locale }}.messages"] = $.extend(locale_messages, LangMessages["{{ $locale }}.messages"]);
+@endforeach
+
+(function () {
+	if (typeof(Lang) == "undefined") {
+    	Lang = new Lang();
+    }
+    Lang.setMessages(LangMessages);
+})();
+
+
+---
+File: /Resources/views/index.blade.php
+---
+
+@extends('layouts.app')
+
+@section('content')
+    <h1>{{ __('Hello World') }}</h1>
+
+    <p>
+        {{ __('This view is loaded from module') }}
+    </p>
+
+    <p>
+        {{ __('This is text from the third party composer package: :text', ['text' => (new \Rivsen\Demo\Hello())->getName()]) }}
+    </p>
+@stop
+
+
+
+---
+File: /vendor/composer/autoload_classmap.php
+---
+
+<?php
+
+// autoload_classmap.php @generated by Composer
+
+$vendorDir = dirname(dirname(__FILE__));
+$baseDir = dirname($vendorDir);
+
+return array(
+);
+
+
+
+---
+File: /vendor/composer/autoload_namespaces.php
+---
+
+<?php
+
+// autoload_namespaces.php @generated by Composer
+
+$vendorDir = dirname(dirname(__FILE__));
+$baseDir = dirname($vendorDir);
+
+return array(
+);
+
+
+
+---
+File: /vendor/composer/autoload_psr4.php
+---
+
+<?php
+
+// autoload_psr4.php @generated by Composer
+
+$vendorDir = dirname(dirname(__FILE__));
+$baseDir = dirname($vendorDir);
+
+return array(
+    'Rivsen\\Demo\\' => array($vendorDir . '/rivsen/hello-world/src'),
+    'Modules\\SampleModule\\' => array($baseDir . '/'),
+);
+
+
+
+---
+File: /vendor/composer/autoload_real.php
+---
+
+<?php
+
+// autoload_real.php @generated by Composer
+
+class ComposerAutoloaderInit6aa526200bedddcd20c789547740522c
+{
+    private static $loader;
+
+    public static function loadClassLoader($class)
+    {
+        if ('Composer\Autoload\ClassLoader' === $class) {
+            require __DIR__ . '/ClassLoader.php';
+        }
+    }
+
+    public static function getLoader()
+    {
+        if (null !== self::$loader) {
+            return self::$loader;
+        }
+
+        spl_autoload_register(array('ComposerAutoloaderInit6aa526200bedddcd20c789547740522c', 'loadClassLoader'), true, true);
+        self::$loader = $loader = new \Composer\Autoload\ClassLoader();
+        spl_autoload_unregister(array('ComposerAutoloaderInit6aa526200bedddcd20c789547740522c', 'loadClassLoader'));
+
+        $useStaticLoader = PHP_VERSION_ID >= 50600 && !defined('HHVM_VERSION') && (!function_exists('zend_loader_file_encoded') || !zend_loader_file_encoded());
+        if ($useStaticLoader) {
+            require_once __DIR__ . '/autoload_static.php';
+
+            call_user_func(\Composer\Autoload\ComposerStaticInit6aa526200bedddcd20c789547740522c::getInitializer($loader));
+        } else {
+            $map = require __DIR__ . '/autoload_namespaces.php';
+            foreach ($map as $namespace => $path) {
+                $loader->set($namespace, $path);
+            }
+
+            $map = require __DIR__ . '/autoload_psr4.php';
+            foreach ($map as $namespace => $path) {
+                $loader->setPsr4($namespace, $path);
+            }
+
+            $classMap = require __DIR__ . '/autoload_classmap.php';
+            if ($classMap) {
+                $loader->addClassMap($classMap);
+            }
+        }
+
+        $loader->register(true);
+
+        return $loader;
+    }
+}
+
+
+
+---
+File: /vendor/composer/autoload_static.php
+---
+
+<?php
+
+// autoload_static.php @generated by Composer
+
+namespace Composer\Autoload;
+
+class ComposerStaticInit6aa526200bedddcd20c789547740522c
+{
+    public static $prefixLengthsPsr4 = array (
+        'R' => 
+        array (
+            'Rivsen\\Demo\\' => 12,
+        ),
+        'M' => 
+        array (
+            'Modules\\SampleModule\\' => 21,
+        ),
+    );
+
+    public static $prefixDirsPsr4 = array (
+        'Rivsen\\Demo\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/rivsen/hello-world/src',
+        ),
+        'Modules\\SampleModule\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/',
+        ),
+    );
+
+    public static function getInitializer(ClassLoader $loader)
+    {
+        return \Closure::bind(function () use ($loader) {
+            $loader->prefixLengthsPsr4 = ComposerStaticInit6aa526200bedddcd20c789547740522c::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit6aa526200bedddcd20c789547740522c::$prefixDirsPsr4;
+
+        }, null, ClassLoader::class);
+    }
+}
+
+
+
+---
+File: /vendor/composer/ClassLoader.php
+---
+
+<?php
+
+/*
+ * This file is part of Composer.
+ *
+ * (c) Nils Adermann <naderman@naderman.de>
+ *     Jordi Boggiano <j.boggiano@seld.be>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+namespace Composer\Autoload;
+
+/**
+ * ClassLoader implements a PSR-0, PSR-4 and classmap class loader.
+ *
+ *     $loader = new \Composer\Autoload\ClassLoader();
+ *
+ *     // register classes with namespaces
+ *     $loader->add('Symfony\Component', __DIR__.'/component');
+ *     $loader->add('Symfony',           __DIR__.'/framework');
+ *
+ *     // activate the autoloader
+ *     $loader->register();
+ *
+ *     // to enable searching the include path (eg. for PEAR packages)
+ *     $loader->setUseIncludePath(true);
+ *
+ * In this example, if you try to use a class in the Symfony\Component
+ * namespace or one of its children (Symfony\Component\Console for instance),
+ * the autoloader will first look for the class under the component/
+ * directory, and it will then fallback to the framework/ directory if not
+ * found before giving up.
+ *
+ * This class is loosely based on the Symfony UniversalClassLoader.
+ *
+ * @author Fabien Potencier <fabien@symfony.com>
+ * @author Jordi Boggiano <j.boggiano@seld.be>
+ * @see    http://www.php-fig.org/psr/psr-0/
+ * @see    http://www.php-fig.org/psr/psr-4/
+ */
+class ClassLoader
+{
+    // PSR-4
+    private $prefixLengthsPsr4 = array();
+    private $prefixDirsPsr4 = array();
+    private $fallbackDirsPsr4 = array();
+
+    // PSR-0
+    private $prefixesPsr0 = array();
+    private $fallbackDirsPsr0 = array();
+
+    private $useIncludePath = false;
+    private $classMap = array();
+    private $classMapAuthoritative = false;
+    private $missingClasses = array();
+    private $apcuPrefix;
+
+    public function getPrefixes()
+    {
+        if (!empty($this->prefixesPsr0)) {
+            return call_user_func_array('array_merge', $this->prefixesPsr0);
+        }
+
+        return array();
+    }
+
+    public function getPrefixesPsr4()
+    {
+        return $this->prefixDirsPsr4;
+    }
+
+    public function getFallbackDirs()
+    {
+        return $this->fallbackDirsPsr0;
+    }
+
+    public function getFallbackDirsPsr4()
+    {
+        return $this->fallbackDirsPsr4;
+    }
+
+    public function getClassMap()
+    {
+        return $this->classMap;
+    }
+
+    /**
+     * @param array $classMap Class to filename map
+     */
+    public function addClassMap(array $classMap)
+    {
+        if ($this->classMap) {
+            $this->classMap = array_merge($this->classMap, $classMap);
+        } else {
+            $this->classMap = $classMap;
+        }
+    }
+
+    /**
+     * Registers a set of PSR-0 directories for a given prefix, either
+     * appending or prepending to the ones previously set for this prefix.
+     *
+     * @param string       $prefix  The prefix
+     * @param array|string $paths   The PSR-0 root directories
+     * @param bool         $prepend Whether to prepend the directories
+     */
+    public function add($prefix, $paths, $prepend = false)
+    {
+        if (!$prefix) {
+            if ($prepend) {
+                $this->fallbackDirsPsr0 = array_merge(
+                    (array) $paths,
+                    $this->fallbackDirsPsr0
+                );
+            } else {
+                $this->fallbackDirsPsr0 = array_merge(
+                    $this->fallbackDirsPsr0,
+                    (array) $paths
+                );
+            }
+
+            return;
+        }
+
+        $first = $prefix[0];
+        if (!isset($this->prefixesPsr0[$first][$prefix])) {
+            $this->prefixesPsr0[$first][$prefix] = (array) $paths;
+
+            return;
+        }
+        if ($prepend) {
+            $this->prefixesPsr0[$first][$prefix] = array_merge(
+                (array) $paths,
+                $this->prefixesPsr0[$first][$prefix]
+            );
+        } else {
+            $this->prefixesPsr0[$first][$prefix] = array_merge(
+                $this->prefixesPsr0[$first][$prefix],
+                (array) $paths
+            );
+        }
+    }
+
+    /**
+     * Registers a set of PSR-4 directories for a given namespace, either
+     * appending or prepending to the ones previously set for this namespace.
+     *
+     * @param string       $prefix  The prefix/namespace, with trailing '\\'
+     * @param array|string $paths   The PSR-4 base directories
+     * @param bool         $prepend Whether to prepend the directories
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function addPsr4($prefix, $paths, $prepend = false)
+    {
+        if (!$prefix) {
+            // Register directories for the root namespace.
+            if ($prepend) {
+                $this->fallbackDirsPsr4 = array_merge(
+                    (array) $paths,
+                    $this->fallbackDirsPsr4
+                );
+            } else {
+                $this->fallbackDirsPsr4 = array_merge(
+                    $this->fallbackDirsPsr4,
+                    (array) $paths
+                );
+            }
+        } elseif (!isset($this->prefixDirsPsr4[$prefix])) {
+            // Register directories for a new namespace.
+            $length = strlen($prefix);
+            if ('\\' !== $prefix[$length - 1]) {
+                throw new \InvalidArgumentException("A non-empty PSR-4 prefix must end with a namespace separator.");
+            }
+            $this->prefixLengthsPsr4[$prefix[0]][$prefix] = $length;
+            $this->prefixDirsPsr4[$prefix] = (array) $paths;
+        } elseif ($prepend) {
+            // Prepend directories for an already registered namespace.
+            $this->prefixDirsPsr4[$prefix] = array_merge(
+                (array) $paths,
+                $this->prefixDirsPsr4[$prefix]
+            );
+        } else {
+            // Append directories for an already registered namespace.
+            $this->prefixDirsPsr4[$prefix] = array_merge(
+                $this->prefixDirsPsr4[$prefix],
+                (array) $paths
+            );
+        }
+    }
+
+    /**
+     * Registers a set of PSR-0 directories for a given prefix,
+     * replacing any others previously set for this prefix.
+     *
+     * @param string       $prefix The prefix
+     * @param array|string $paths  The PSR-0 base directories
+     */
+    public function set($prefix, $paths)
+    {
+        if (!$prefix) {
+            $this->fallbackDirsPsr0 = (array) $paths;
+        } else {
+            $this->prefixesPsr0[$prefix[0]][$prefix] = (array) $paths;
+        }
+    }
+
+    /**
+     * Registers a set of PSR-4 directories for a given namespace,
+     * replacing any others previously set for this namespace.
+     *
+     * @param string       $prefix The prefix/namespace, with trailing '\\'
+     * @param array|string $paths  The PSR-4 base directories
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function setPsr4($prefix, $paths)
+    {
+        if (!$prefix) {
+            $this->fallbackDirsPsr4 = (array) $paths;
+        } else {
+            $length = strlen($prefix);
+            if ('\\' !== $prefix[$length - 1]) {
+                throw new \InvalidArgumentException("A non-empty PSR-4 prefix must end with a namespace separator.");
+            }
+            $this->prefixLengthsPsr4[$prefix[0]][$prefix] = $length;
+            $this->prefixDirsPsr4[$prefix] = (array) $paths;
+        }
+    }
+
+    /**
+     * Turns on searching the include path for class files.
+     *
+     * @param bool $useIncludePath
+     */
+    public function setUseIncludePath($useIncludePath)
+    {
+        $this->useIncludePath = $useIncludePath;
+    }
+
+    /**
+     * Can be used to check if the autoloader uses the include path to check
+     * for classes.
+     *
+     * @return bool
+     */
+    public function getUseIncludePath()
+    {
+        return $this->useIncludePath;
+    }
+
+    /**
+     * Turns off searching the prefix and fallback directories for classes
+     * that have not been registered with the class map.
+     *
+     * @param bool $classMapAuthoritative
+     */
+    public function setClassMapAuthoritative($classMapAuthoritative)
+    {
+        $this->classMapAuthoritative = $classMapAuthoritative;
+    }
+
+    /**
+     * Should class lookup fail if not found in the current class map?
+     *
+     * @return bool
+     */
+    public function isClassMapAuthoritative()
+    {
+        return $this->classMapAuthoritative;
+    }
+
+    /**
+     * APCu prefix to use to cache found/not-found classes, if the extension is enabled.
+     *
+     * @param string|null $apcuPrefix
+     */
+    public function setApcuPrefix($apcuPrefix)
+    {
+        $this->apcuPrefix = function_exists('apcu_fetch') && ini_get('apc.enabled') ? $apcuPrefix : null;
+    }
+
+    /**
+     * The APCu prefix in use, or null if APCu caching is not enabled.
+     *
+     * @return string|null
+     */
+    public function getApcuPrefix()
+    {
+        return $this->apcuPrefix;
+    }
+
+    /**
+     * Registers this instance as an autoloader.
+     *
+     * @param bool $prepend Whether to prepend the autoloader or not
+     */
+    public function register($prepend = false)
+    {
+        spl_autoload_register(array($this, 'loadClass'), true, $prepend);
+    }
+
+    /**
+     * Unregisters this instance as an autoloader.
+     */
+    public function unregister()
+    {
+        spl_autoload_unregister(array($this, 'loadClass'));
+    }
+
+    /**
+     * Loads the given class or interface.
+     *
+     * @param  string    $class The name of the class
+     * @return bool|null True if loaded, null otherwise
+     */
+    public function loadClass($class)
+    {
+        if ($file = $this->findFile($class)) {
+            includeFile($file);
+
+            return true;
+        }
+    }
+
+    /**
+     * Finds the path to the file where the class is defined.
+     *
+     * @param string $class The name of the class
+     *
+     * @return string|false The path if found, false otherwise
+     */
+    public function findFile($class)
+    {
+        // class map lookup
+        if (isset($this->classMap[$class])) {
+            return $this->classMap[$class];
+        }
+        if ($this->classMapAuthoritative || isset($this->missingClasses[$class])) {
+            return false;
+        }
+        if (null !== $this->apcuPrefix) {
+            $file = apcu_fetch($this->apcuPrefix.$class, $hit);
+            if ($hit) {
+                return $file;
+            }
+        }
+
+        $file = $this->findFileWithExtension($class, '.php');
+
+        // Search for Hack files if we are running on HHVM
+        if (false === $file && defined('HHVM_VERSION')) {
+            $file = $this->findFileWithExtension($class, '.hh');
+        }
+
+        if (null !== $this->apcuPrefix) {
+            apcu_add($this->apcuPrefix.$class, $file);
+        }
+
+        if (false === $file) {
+            // Remember that this class does not exist.
+            $this->missingClasses[$class] = true;
+        }
+
+        return $file;
+    }
+
+    private function findFileWithExtension($class, $ext)
+    {
+        // PSR-4 lookup
+        $logicalPathPsr4 = strtr($class, '\\', DIRECTORY_SEPARATOR) . $ext;
+
+        $first = $class[0];
+        if (isset($this->prefixLengthsPsr4[$first])) {
+            $subPath = $class;
+            while (false !== $lastPos = strrpos($subPath, '\\')) {
+                $subPath = substr($subPath, 0, $lastPos);
+                $search = $subPath.'\\';
+                if (isset($this->prefixDirsPsr4[$search])) {
+                    $pathEnd = DIRECTORY_SEPARATOR . substr($logicalPathPsr4, $lastPos + 1);
+                    foreach ($this->prefixDirsPsr4[$search] as $dir) {
+                        if (file_exists($file = $dir . $pathEnd)) {
+                            return $file;
+                        }
+                    }
+                }
+            }
+        }
+
+        // PSR-4 fallback dirs
+        foreach ($this->fallbackDirsPsr4 as $dir) {
+            if (file_exists($file = $dir . DIRECTORY_SEPARATOR . $logicalPathPsr4)) {
+                return $file;
+            }
+        }
+
+        // PSR-0 lookup
+        if (false !== $pos = strrpos($class, '\\')) {
+            // namespaced class name
+            $logicalPathPsr0 = substr($logicalPathPsr4, 0, $pos + 1)
+                . strtr(substr($logicalPathPsr4, $pos + 1), '_', DIRECTORY_SEPARATOR);
+        } else {
+            // PEAR-like class name
+            $logicalPathPsr0 = strtr($class, '_', DIRECTORY_SEPARATOR) . $ext;
+        }
+
+        if (isset($this->prefixesPsr0[$first])) {
+            foreach ($this->prefixesPsr0[$first] as $prefix => $dirs) {
+                if (0 === strpos($class, $prefix)) {
+                    foreach ($dirs as $dir) {
+                        if (file_exists($file = $dir . DIRECTORY_SEPARATOR . $logicalPathPsr0)) {
+                            return $file;
+                        }
+                    }
+                }
+            }
+        }
+
+        // PSR-0 fallback dirs
+        foreach ($this->fallbackDirsPsr0 as $dir) {
+            if (file_exists($file = $dir . DIRECTORY_SEPARATOR . $logicalPathPsr0)) {
+                return $file;
+            }
+        }
+
+        // PSR-0 include paths.
+        if ($this->useIncludePath && $file = stream_resolve_include_path($logicalPathPsr0)) {
+            return $file;
+        }
+
+        return false;
+    }
+}
+
+/**
+ * Scope isolated include.
+ *
+ * Prevents access to $this/self from included files.
+ */
+function includeFile($file)
+{
+    include $file;
+}
+
+
+
+---
+File: /vendor/rivsen/hello-world/src/Hello.php
+---
+
+<?php
+namespace Rivsen\Demo;
+
+class Hello
+{
+    private $name;
+
+    public function __construct( $name = 'World' )
+    {
+        $this->name = $name;
+    }
+
+    public function getName()
+    {
+        return $this->name;
+    }
+
+    public function hello()
+    {
+        return 'Hello '.$this->name.'!';
+    }
+}
+
+
+
+---
+File: /vendor/rivsen/hello-world/readme.md
+---
+
+# Hello World Package for PHP Composer #
+
+This is a hello world package for php composer beginners tutorial.
+
+## Usage ##
+
+```bash
+$ composer require rivsen/hello-world dev-master
+$ touch test.php
+```
+
+```php
+<?php
+require_once "vendor/autoload.php";
+
+$hello = new Rivsen\Demo\Hello();
+echo $hello->hello();
+```
+
+```bash
+$ php test.php
+```
+
+It will print "Hello World!" then exit.
+
+
+
+---
+File: /vendor/rivsen/hello-world/test.php
+---
+
+<?php
+require_once "vendor/autoload.php";
+
+$hello = new Rivsen\Demo\Hello();
+echo $hello->hello();
+
+echo "\n";
+$hiGirl = new Rivsen\Demo\Hello('My Goddess');
+echo $hiGirl->hello();
+
+
+
+---
+File: /vendor/autoload.php
+---
+
+<?php
+
+// autoload.php @generated by Composer
+
+require_once __DIR__ . '/composer/autoload_real.php';
+
+return ComposerAutoloaderInit6aa526200bedddcd20c789547740522c::getLoader();
+
+
+
+---
+File: /README.md
+---
+
+# Sample FreeScout Module
+
+![FreeScout](https://raw.githubusercontent.com/freescout-helpdesk/freescout/master/public/img/banner.png)
+
+* [FreeScout modules](https://github.com/freescout-helpdesk/freescout/wiki/FreeScout-Modules)
+* [FreeScout modules development guide](https://github.com/freescout-helpdesk/freescout/wiki/FreeScout-Modules-Development)
+
+
+---
+File: /start.php
+---
+
+<?php
+
+/*
+|--------------------------------------------------------------------------
+| Register Namespaces And Routes
+|--------------------------------------------------------------------------
+|
+| When a module starting, this file will executed automatically. This helps
+| to register some namespaces like translator or view. Also this file
+| will load the routes file for each module. You may also modify
+| this file as you want.
+|
+*/
+
+require __DIR__.'/vendor/autoload.php';
+
+if (!app()->routesAreCached()) {
+    require __DIR__ . '/Http/routes.php';
+}
+
