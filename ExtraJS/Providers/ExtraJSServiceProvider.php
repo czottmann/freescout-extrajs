@@ -135,7 +135,7 @@ class ExtraJSServiceProvider extends ServiceProvider
             "layout.body_bottom",
             function () {
                 // Don't inject on settings pages
-                if (strpos(request()->path(), "app-settings") === false) {
+                if (strpos(request()->path(), "app-settings") === false && strpos(request()->path(), "modules/list") === false) {
                     $custom_code = \Option::get("extrajs.custom_code", "");
 
                     if (!empty($custom_code)) {
