@@ -1,0 +1,4082 @@
+================
+CODE SNIPPETS
+================
+TITLE: Install Laravel Modules Package with Composer
+DESCRIPTION: Installs the nwidart/laravel-modules package using Composer. This command should be run in your project's root directory.
+
+SOURCE: https://laravelmodules.com/docs/12/getting-started/installation-and-setup
+
+LANGUAGE: shell
+CODE:
+```
+composer require nwidart/laravel-modules
+```
+
+--------------------------------
+
+TITLE: Publish Laravel Modules Package Files
+DESCRIPTION: Publishes the package's configuration files and stub files to your Laravel project. This allows for customization of the package's behavior.
+
+SOURCE: https://laravelmodules.com/docs/12/getting-started/installation-and-setup
+
+LANGUAGE: shell
+CODE:
+```
+php artisan vendor:publish --provider="Nwidart\Modules\LaravelModulesServiceProvider"
+```
+
+--------------------------------
+
+TITLE: Publish Vite Modules Loader
+DESCRIPTION: Publishes the vite-modules-loader.js file, specifically for versions 10.0.3 and above. This is used for integrating Vite with module loading.
+
+SOURCE: https://laravelmodules.com/docs/12/getting-started/installation-and-setup
+
+LANGUAGE: shell
+CODE:
+```
+php artisan vendor:publish --provider="Nwidart\Modules\LaravelModulesServiceProvider" --tag="vite"
+```
+
+--------------------------------
+
+TITLE: Configure Autoloading with Merge Plugin
+DESCRIPTION: Configures the autoloading of modules by adding the 'merge-plugin' to the 'extra' section of your composer.json file. This ensures module classes are discoverable.
+
+SOURCE: https://laravelmodules.com/docs/12/getting-started/installation-and-setup
+
+LANGUAGE: json
+CODE:
+```
+"extra": {
+    "laravel": {
+        "dont-discover": []
+    },
+    "merge-plugin": {
+        "include": [
+            "Modules/*/composer.json"
+        ]
+    }
+}
+```
+
+--------------------------------
+
+TITLE: Publish Laravel Modules Stubs
+DESCRIPTION: Publishes only the stub files for the Laravel Modules package. Stubs are used for generating module files and can be customized.
+
+SOURCE: https://laravelmodules.com/docs/12/getting-started/installation-and-setup
+
+LANGUAGE: shell
+CODE:
+```
+php artisan vendor:publish --provider="Nwidart\Modules\LaravelModulesServiceProvider" --tag="stubs"
+```
+
+--------------------------------
+
+TITLE: Example: Generate Livewire Component
+DESCRIPTION: Provides examples of generating Livewire components for a module, including different naming conventions.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/livewire
+
+LANGUAGE: bash
+CODE:
+```
+php artisan module:make-livewire Pages/AboutPage Core
+php artisan module:make-livewire Pages\AboutPage Core
+php artisan module:make-livewire pages.about-page Core
+```
+
+--------------------------------
+
+TITLE: PestPHP setup and basic tests
+DESCRIPTION: This demonstrates how to set up PestPHP tests by importing the TestCase and provides examples of basic tests for viewing and deleting contacts. It assumes the necessary models and routes are available.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/tests
+
+LANGUAGE: php
+CODE:
+```
+uses(TestsTestCase::class);
+```
+
+LANGUAGE: php
+CODE:
+```
+<?php
+ 
+use ModulesContactsModelsContact;
+ 
+uses(TestsTestCase::class);
+ 
+test('can see contact list', function() {
+    $this->authenticate();
+   $this->get(route('app.contacts.index'))->assertOk();
+});
+ 
+test('can delete contact', function() {
+    $this->authenticate();
+    $contact = Contact::factory()->create();
+    $this->delete(route('app.contacts.delete', $contact->id))->assertRedirect(route('app.contacts.index'));
+ 
+    $this->assertDatabaseCount('contacts', 0);
+});
+```
+
+--------------------------------
+
+TITLE: Module Configuration File Example
+DESCRIPTION: An example of a basic module configuration file named 'config.php' that returns an array with a module name.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/configuration
+
+LANGUAGE: php
+CODE:
+```
+<?php
+
+return [
+    'name' => 'ModuleName',
+];
+```
+
+--------------------------------
+
+TITLE: Install Laravel Modules Livewire Package
+DESCRIPTION: Installs the 'laravel-modules-livewire' package using Composer.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/livewire
+
+LANGUAGE: bash
+CODE:
+```
+composer require mhmiton/laravel-modules-livewire
+```
+
+--------------------------------
+
+TITLE: Install Spatie Laravel Permission Package
+DESCRIPTION: Installs the spatie/laravel-permission package using Composer. This is the initial step to integrate roles and permissions management into your Laravel application.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/spatie-laravel-permission
+
+LANGUAGE: bash
+CODE:
+```
+composer require spatie/laravel-permission
+```
+
+--------------------------------
+
+TITLE: Publish Laravel Modules Configuration
+DESCRIPTION: Publishes only the configuration file for the Laravel Modules package. This allows for specific configuration changes without affecting other package files.
+
+SOURCE: https://laravelmodules.com/docs/12/getting-started/installation-and-setup
+
+LANGUAGE: shell
+CODE:
+```
+php artisan vendor:publish --provider="Nwidart\Modules\LaravelModulesServiceProvider" --tag="config"
+```
+
+--------------------------------
+
+TITLE: Install Module
+DESCRIPTION: Installs a module by its given name, typically in the format 'vendor/module'.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::install('nwidart/hello');
+```
+
+--------------------------------
+
+TITLE: Install npm Dependencies
+DESCRIPTION: Installs all the necessary Node.js dependencies listed in the package.json file.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/compiling-assets
+
+LANGUAGE: bash
+CODE:
+```
+npm install
+
+npm install
+```
+
+--------------------------------
+
+TITLE: Install Laravel Module Package (Composer)
+DESCRIPTION: Installs the nwidart/laravel-module-installer plugin, which automatically moves module files to the designated directory upon installation.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/publishing-modules
+
+LANGUAGE: bash
+CODE:
+```
+composer require nwidart/laravel-module-installer
+```
+
+--------------------------------
+
+TITLE: Example of Substituted Controller with Specific Module
+DESCRIPTION: Provides a concrete example of the controller structure after placeholders have been replaced with actual module and model names (e.g., 'Contacts' module and 'Contact' model).
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: php
+CODE:
+```
+namespace Modules\Contacts\Http\Controllers;
+ 
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Modules\Contacts\Models\Contact;
+ 
+class {Module}Controller extends Controller
+{
+    public function index()
+    {
+        $contacts = Contact::get();
+ 
+        return view('contacts::index', compact('contacts'));
+    }
+}
+```
+
+--------------------------------
+
+TITLE: Installing Node.js Dependencies
+DESCRIPTION: Installs the project's Node.js dependencies, as defined in the package.json file, which are required for running Mix and other build tools.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/compiling-assets
+
+LANGUAGE: bash
+CODE:
+```
+npm install
+```
+
+--------------------------------
+
+TITLE: Placeholder Examples for Module Naming Conventions
+DESCRIPTION: Demonstrates different placeholder formats for module names based on casing and separators (underscore or hyphen). These are fundamental for defining module identity.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: plaintext
+CODE:
+```
+{module_}
+
+{module_}
+```
+
+LANGUAGE: plaintext
+CODE:
+```
+{module-}
+
+{module-}
+```
+
+LANGUAGE: plaintext
+CODE:
+```
+{Module}
+
+{Module}
+```
+
+LANGUAGE: plaintext
+CODE:
+```
+{module}
+
+{module}
+```
+
+--------------------------------
+
+TITLE: Run Vite for Development (Hot Reloading)
+DESCRIPTION: Starts the Vite development server, enabling hot-reloading for rapid development and watching for file changes.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/compiling-assets
+
+LANGUAGE: bash
+CODE:
+```
+npm run dev
+
+npm run dev
+```
+
+--------------------------------
+
+TITLE: PHPUnit test method example
+DESCRIPTION: An example of a PHPUnit test method that authenticates, creates a contact, asserts a redirect after deletion, and verifies the database count.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/tests
+
+LANGUAGE: php
+CODE:
+```
+/** @test */
+public function can_delete_contact(): void
+{
+    $this->authenticate();
+    $contact = Contact::factory()->create();
+    $this->delete(route('app.contacts.delete', $contact->id))->assertRedirect(route('app.contacts.index'));
+ 
+    $this->assertDatabaseCount('contacts', 0);
+}
+```
+
+--------------------------------
+
+TITLE: List All Available Modules
+DESCRIPTION: Displays a comprehensive list of all modules that are currently installed and available within the Laravel project. This is a core command for module management and overview.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/artisan-commands
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:list
+```
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:list
+```
+
+--------------------------------
+
+TITLE: PestPHP test method example
+DESCRIPTION: An example of a PestPHP test function that authenticates, creates a contact, asserts a redirect after deletion, and verifies the database count.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/tests
+
+LANGUAGE: php
+CODE:
+```
+test('can_delete_contact', function() {
+    $this->authenticate();
+    $contact = Contact::factory()->create();
+    $this->delete(route('app.contacts.delete', $contact->id))->assertRedirect(route('app.contacts.index'));
+ 
+    $this->assertDatabaseCount('contacts', 0);
+});
+```
+
+--------------------------------
+
+TITLE: Installing laravel-mix-merge-manifest
+DESCRIPTION: Installs the laravel-mix-merge-manifest package as a development dependency to prevent the main Laravel Mix configuration from overwriting module-specific manifest files.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/compiling-assets
+
+LANGUAGE: bash
+CODE:
+```
+npm install laravel-mix-merge-manifest --save-dev
+```
+
+--------------------------------
+
+TITLE: Install Symfony Filesystem Component
+DESCRIPTION: This command installs the Symfony Filesystem component using Composer, which is required for file manipulation operations within the Artisan command.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: bash
+CODE:
+```
+composer require symfony/filesystem
+```
+
+--------------------------------
+
+TITLE: JSON Translation Content Example
+DESCRIPTION: Provides an example of the content for a JSON translation file, mapping English keys to French values. This file would be named according to the locale, e.g., 'fr.json'.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/languages
+
+LANGUAGE: json
+CODE:
+```
+{
+  "Name": "Nom",
+  "Subject": "Sujette",
+}
+```
+
+--------------------------------
+
+TITLE: Module Statuses JSON Example
+DESCRIPTION: Illustrates the structure of the `module_statuses.json` file, showing how to manually enable or disable modules. This file tracks the enabled status of each module.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/configuration
+
+LANGUAGE: json
+CODE:
+```
+{
+    "Users": true
+}
+```
+
+--------------------------------
+
+TITLE: Render Livewire Components
+DESCRIPTION: Demonstrates the syntax for rendering Livewire components within a Blade view. The component tag follows the pattern <livewire:{module-lower-name}::component-class-kebab-case />. This example shows a generic and a specific 'core' module component.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/livewire
+
+LANGUAGE: html
+CODE:
+```
+<livewire:{module-lower-name}::component-class-kebab-case />
+
+<livewire:{module-lower-name}::component-class-kebab-case />
+
+<livewire:core::pages.about-page />
+
+<livewire:core::pages.about-page />
+```
+
+--------------------------------
+
+TITLE: Setup Lumen Configuration for Laravel Modules
+DESCRIPTION: This snippet demonstrates how to set up the configuration file for the laravel-modules package in a Lumen project. It involves creating a 'config' directory and copying the default configuration file to 'config/modules.php'.
+
+SOURCE: https://laravelmodules.com/docs/12/getting-started/lumen
+
+LANGUAGE: shell
+CODE:
+```
+mkdir config
+cp vendor/nwidart/laravel-modules/config/config.php config/modules.php
+```
+
+--------------------------------
+
+TITLE: Install Custom Module (Composer)
+DESCRIPTION: Installs a custom module package into the Laravel project using the composer require command.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/publishing-modules
+
+LANGUAGE: bash
+CODE:
+```
+composer require nwidart/article-module
+```
+
+--------------------------------
+
+TITLE: Install Module Package via Composer
+DESCRIPTION: Specifies a private package for Composer to require and defines its repository location. This allows for the installation of custom or private Laravel modules.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/publishing-modules
+
+LANGUAGE: json
+CODE:
+```
+"vendorname/moduleName-module": "@dev"
+"repositories": [
+  {
+      "type": "vcs",
+      "url": "git@bitbucket.org:vendorname/moduleName-module.git"
+  }
+]
+```
+
+--------------------------------
+
+TITLE: Configure Module Installation Directory (Composer JSON)
+DESCRIPTION: Specifies a custom directory for module installation within the project's composer.json file. This is an alternative to the default 'Modules/' folder.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/publishing-modules
+
+LANGUAGE: json
+CODE:
+```
+{
+    "extra": {
+        "module-dir": "Custom"
+    }
+}
+```
+
+--------------------------------
+
+TITLE: Laravel Module File Structure Example
+DESCRIPTION: This code snippet illustrates the typical file structure generated by the `php artisan module:make Blog` command. It shows the organization of files within the module, covering essential components like controllers, models, service providers, configuration files, database migrations and seeders, views, and route definitions. This structure is key to maintaining modularity in a Laravel application.
+
+SOURCE: https://laravelmodules.com/docs/12/getting-started/introduction
+
+LANGUAGE: file-structure
+CODE:
+```
+├── app
+│   ├── Http
+│   │   └── Controllers
+│   │   │   └── BlogController.php
+│   ├── Models
+│   └── Providers
+│   │   ├── BlogServiceProvider.php
+│   │   └── RouteServiceProvider.php
+├── config
+│   └── config.php
+├── database
+│   ├── factories
+│   ├── migrations
+│   └── seeders
+│   │   └── BlogDatabaseSeeder.php
+├── resources
+│   ├── assets
+│   │   ├── js
+│   │   │   └── app.js
+│   │   └── sass
+│   │   │   └── app.scss
+│   └── views
+│   │   ├── layouts
+│   │   │   └── master.blade.php
+│   │   └── index.blade.php
+├── routes
+│   ├── api.php
+│   └── web.php
+├── tests
+│   ├── Feature
+│   └── Unit
+├── composer.json
+├── module.json
+├── package.json
+└── vite.config.js
+```
+
+--------------------------------
+
+TITLE: Install Laravel Module Generator Package
+DESCRIPTION: Installs the Dcblogdev's Module Generator package using Composer. This is the initial step to integrate the package into your Laravel project.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/laravel-module-generator
+
+LANGUAGE: bash
+CODE:
+```
+composer require dcblogdev/laravel-module-generator
+```
+
+--------------------------------
+
+TITLE: Get Used Module for CLI
+DESCRIPTION: Gets the module currently being used in a CLI session.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::getUsedNow();
+// OR
+Module::getUsed();
+```
+
+--------------------------------
+
+TITLE: Get All Enabled Modules
+DESCRIPTION: Retrieves all modules that are currently enabled.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::allEnabled();
+```
+
+--------------------------------
+
+TITLE: Nested Module Configuration Files
+DESCRIPTION: Shows an example of organizing module configuration files in nested folders and how to access them using a nested path.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/configuration
+
+LANGUAGE: php
+CODE:
+```
+config/
+    admin/admin.php
+    admin.php
+    config.php
+    user.php
+```
+
+--------------------------------
+
+TITLE: Get All Modules
+DESCRIPTION: Retrieves all registered modules in the Laravel application.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::all();
+```
+
+--------------------------------
+
+TITLE: Get All Modules as Collection
+DESCRIPTION: Returns all registered modules as a Laravel Collection instance.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::toCollection();
+```
+
+--------------------------------
+
+TITLE: Get Scanned Paths
+DESCRIPTION: Retrieves all configured paths that are scanned for modules.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::getScanPaths();
+```
+
+--------------------------------
+
+TITLE: Get Enabled Modules as Collection
+DESCRIPTION: Retrieves all enabled modules as a Laravel Collection instance.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::collections();
+```
+
+--------------------------------
+
+TITLE: Placeholder Examples for Model Naming Conventions
+DESCRIPTION: Shows placeholder variations for model names, emphasizing CamelCase and all lowercase formats. These are crucial for defining data models within modules.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: plaintext
+CODE:
+```
+{Model}
+
+{Model}
+```
+
+LANGUAGE: plaintext
+CODE:
+```
+{model}
+
+{model}
+```
+
+--------------------------------
+
+TITLE: Boot All Modules
+DESCRIPTION: Boots all available modules, making them active and ready for use.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::boot();
+```
+
+--------------------------------
+
+TITLE: Get Module Requirements
+DESCRIPTION: Retrieves the required dependencies for a given module.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::getRequirements('module name');
+```
+
+--------------------------------
+
+TITLE: Get Package Config Value
+DESCRIPTION: Retrieves a configuration value from the package, using a dot-notation key.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::config('composer.vendor');
+```
+
+--------------------------------
+
+TITLE: Initialize Git Repository
+DESCRIPTION: Initializes a new Git repository in the current directory, preparing the project for version control.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/publishing-modules
+
+LANGUAGE: bash
+CODE:
+```
+git init
+```
+
+--------------------------------
+
+TITLE: Get Module Description
+DESCRIPTION: Retrieves the description of the module, typically from its configuration file.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/module-methods
+
+LANGUAGE: php
+CODE:
+```
+$module->getDescription();
+```
+
+--------------------------------
+
+TITLE: Get All Cached Modules
+DESCRIPTION: Retrieves all modules that have been cached.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::getCached();
+```
+
+--------------------------------
+
+TITLE: Get Ordered Modules
+DESCRIPTION: Retrieves all modules ordered by their priority defined in the `module.json` file.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::getOrdered();
+```
+
+--------------------------------
+
+TITLE: Update npm Dependencies
+DESCRIPTION: Updates all the installed Node.js dependencies to their latest compatible versions.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/compiling-assets
+
+LANGUAGE: bash
+CODE:
+```
+npm update
+
+npm update
+```
+
+--------------------------------
+
+TITLE: GET /app/{module}/create
+DESCRIPTION: Displays the form for creating a new module. Requires authentication.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: APIDOC
+CODE:
+```
+## GET /app/{module}/create
+
+### Description
+Displays the form for creating a new module.
+
+### Method
+GET
+
+### Endpoint
+`/app/{module}/create`
+
+### Parameters
+#### Path Parameters
+- **module** (string) - Required - The identifier for the module.
+
+### Response
+#### Success Response (200)
+- HTML form for creating a new module.
+```
+
+--------------------------------
+
+TITLE: Defining a Module Event Listener Class (PHP)
+DESCRIPTION: Provides an example of a listener class for handling module events. The `handle` method contains the logic to be executed when a specific module event is triggered.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/registering-module-events
+
+LANGUAGE: php
+CODE:
+```
+namespace App\Listeners;
+
+class ModuleBootListener
+{
+    public function handle($event)
+    {
+        // Your logic when the module boots
+    }
+}
+```
+
+--------------------------------
+
+TITLE: Get Used Storage Path
+DESCRIPTION: Retrieves the storage path currently being used by the package.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::getUsedStoragePath();
+```
+
+--------------------------------
+
+TITLE: Get All Disabled Modules
+DESCRIPTION: Retrieves all modules that are currently disabled.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::allDisabled();
+```
+
+--------------------------------
+
+TITLE: Get All Modules Assets Path
+DESCRIPTION: Retrieves the collective assets path for all modules managed by the package.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::getAssetsPath();
+```
+
+--------------------------------
+
+TITLE: Get Modules by Status
+DESCRIPTION: Retrieves modules based on their status: 1 for active, 0 for inactive.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::getByStatus(1);
+```
+
+--------------------------------
+
+TITLE: Get Module Count
+DESCRIPTION: Retrieves the total count of all registered modules.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::count();
+```
+
+--------------------------------
+
+TITLE: GET /app/{module}
+DESCRIPTION: Retrieves a list of all modules. This endpoint is part of the web routes and requires authentication.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: APIDOC
+CODE:
+```
+## GET /app/{module}
+
+### Description
+Retrieves a list of all modules.
+
+### Method
+GET
+
+### Endpoint
+`/app/{module}`
+
+### Parameters
+#### Path Parameters
+- **module** (string) - Required - The identifier for the module.
+
+### Response
+#### Success Response (200)
+- **modules** (array) - A list of module objects.
+
+#### Response Example
+```json
+{
+  "modules": [
+    {
+      "id": 1,
+      "name": "Example Module"
+    }
+  ]
+}
+```
+```
+
+--------------------------------
+
+TITLE: Get Module Root Path
+DESCRIPTION: Returns the root path of the modules package.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::getPath();
+```
+
+--------------------------------
+
+TITLE: Get Module Name
+DESCRIPTION: Returns the human-readable name of the module.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/module-methods
+
+LANGUAGE: php
+CODE:
+```
+$module->getName();
+```
+
+--------------------------------
+
+TITLE: Get Specific Module Path
+DESCRIPTION: Retrieves the path of a specific module by its name.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::getModulePath('name');
+```
+
+--------------------------------
+
+TITLE: Get Module App Path
+DESCRIPTION: Returns the 'app' path for a module. If a module lacks an 'app' folder, it returns the module's root path.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::getAppPath();
+```
+
+--------------------------------
+
+TITLE: Get Module Assets Path
+DESCRIPTION: Retrieves the assets path for a specific module by its name.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::assetPath('name');
+```
+
+--------------------------------
+
+TITLE: Get Asset URL from Module
+DESCRIPTION: Generates a URL for an asset within a specific module.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::asset('blog:img/logo.img');
+```
+
+--------------------------------
+
+TITLE: Get Data from module.json
+DESCRIPTION: Retrieves a specific piece of data from the module's `module.json` configuration file using a key.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/module-methods
+
+LANGUAGE: php
+CODE:
+```
+$module->get('description');
+```
+
+--------------------------------
+
+TITLE: Load and Publish Views in Laravel Module
+DESCRIPTION: This code demonstrates how to load views from a module and optionally publish them to the main application's view directory. It configures the view path and uses `loadViewsFrom` for module-specific views. Assumes a module named 'Blog'.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/module-resources
+
+LANGUAGE: php
+CODE:
+```
+$viewPath = base_path('resources/views/modules/blog');
+ 
+$sourcePath = __DIR__.'/../resources/views';
+ 
+$this->publishes([
+    $sourcePath => $viewPath
+]);
+ 
+$this->loadViewsFrom(array_merge(array_map(function ($path) {
+    return $path . '/modules/blog';
+}, Config::get('view.paths')), [$sourcePath]), 'blog');
+
+$viewPath = base_path('resources/views/modules/blog');
+
+$sourcePath = __DIR__.'/../resources/views';
+
+$this->publishes([
+    $sourcePath => $viewPath
+]);
+
+$this->loadViewsFrom(array_merge(array_map(function ($path) {
+    return $path . '/modules/blog';
+}, Config::get('view.paths')), [$sourcePath]), 'blog');
+```
+
+--------------------------------
+
+TITLE: Use Module Layout in Livewire Component
+DESCRIPTION: This example demonstrates how to specify a custom layout from a module for a Livewire component's render method. It overrides the default layout by chaining the ->layout() method.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/livewire
+
+LANGUAGE: php
+CODE:
+```
+public function render()
+{
+    return view('contacts::livewire.feedback')->layout('contacts::layouts.app');
+}
+```
+
+--------------------------------
+
+TITLE: Get Module Path
+DESCRIPTION: Returns the absolute file system path to the module's directory.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/module-methods
+
+LANGUAGE: php
+CODE:
+```
+$module->getPath();
+```
+
+--------------------------------
+
+TITLE: Get Module Priority
+DESCRIPTION: Returns the priority assigned to the module, which can affect loading order.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/module-methods
+
+LANGUAGE: php
+CODE:
+```
+$module->getPriority();
+```
+
+--------------------------------
+
+TITLE: Get Module Name in StudlyCase
+DESCRIPTION: Obtains the module's name formatted in StudlyCase (e.g., MyModuleName).
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/module-methods
+
+LANGUAGE: php
+CODE:
+```
+$module->getStudlyName();
+```
+
+--------------------------------
+
+TITLE: Get Data from composer.json
+DESCRIPTION: Fetches a specific attribute from the module's `composer.json` file using a key (e.g., 'name', 'version').
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/module-methods
+
+LANGUAGE: php
+CODE:
+```
+$module->getComposerAttr('name');
+```
+
+--------------------------------
+
+TITLE: GET /{module} (API)
+DESCRIPTION: Fetches user information for an authenticated API user. This endpoint is part of the API routes and requires API authentication.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: APIDOC
+CODE:
+```
+## GET /{module} (API)
+
+### Description
+Fetches user information for an authenticated API user.
+
+### Method
+GET
+
+### Endpoint
+`/{module}`
+
+### Parameters
+#### Path Parameters
+- **module** (string) - Required - The identifier for the module.
+
+### Response
+#### Success Response (200)
+- **user** (object) - The authenticated user object.
+
+#### Response Example
+```json
+{
+  "user": {
+    "id": 1,
+    "name": "John Doe",
+    "email": "john@example.com"
+  }
+}
+```
+```
+
+--------------------------------
+
+TITLE: Standard Laravel Module Directory Structure
+DESCRIPTION: This outlines the typical directory structure for a newly generated Laravel module. It includes folders for application code (app), configuration (config), database (database), resources (resources), routes (routes), and tests (tests), along with key configuration files like composer.json and module.json.
+
+SOURCE: https://laravelmodules.com/docs/12/getting-started/upgrade
+
+LANGUAGE: tree
+CODE:
+```
+Modules
+    └── Blog
+        ├── app
+        │   ├── Http
+        │   │   └── Controllers
+        │   │       └── BlogController.php
+        │   ├── Models
+        │   └── Providers
+        │       ├── BlogServiceProvider.php
+        │       └── RouteServiceProvider.php
+        ├── config
+        │   └── config.php
+        ├── database
+        │   ├── factories
+        │   ├── migrations
+        │   └── seeders
+        │       └── BlogDatabaseSeeder.php
+        ├── resources
+        │   ├── assets
+        │   │   ├── js
+        │   │   │   └── app.js
+        │   │   └── sass
+        │   │       └── app.scss
+        │   └── views
+        │       ├── layouts
+        │       │   └── master.blade.php
+        │       └── index.blade.php
+        ├── routes
+        │   ├── api.php
+        │   └── web.php
+        ├── tests
+        │   ├── Feature
+        │   └── Unit
+        ├── composer.json
+        ├── module.json
+        ├── package.json
+        └── vite.config.js
+```
+
+--------------------------------
+
+TITLE: Configure Custom Module Directory
+DESCRIPTION: Defines a custom directory for installed modules within the `composer.json` file. This is used in conjunction with packages like `laravel-module-installer` to manage module placement.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/publishing-modules
+
+LANGUAGE: json
+CODE:
+```
+"extra": {
+    "module-dir": "Custom"
+}
+```
+
+--------------------------------
+
+TITLE: Caching Configuration (Deprecated)
+DESCRIPTION: Shows the deprecated caching configuration options. These can be removed from the config file starting from v11.1.0.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/configuration
+
+LANGUAGE: php
+CODE:
+```
+'cache' => [
+    'enabled' => false,
+    'driver' => 'file',
+    'key' => 'laravel-modules',
+    'lifetime' => 60,
+],
+```
+
+LANGUAGE: php
+CODE:
+```
+'cache-key' => 'activator.installed',
+'cache-lifetime' => 604800,
+```
+
+--------------------------------
+
+TITLE: Get Module Name in Lowercase
+DESCRIPTION: Retrieves the module's name converted to lowercase.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/module-methods
+
+LANGUAGE: php
+CODE:
+```
+$module->getLowerName();
+```
+
+--------------------------------
+
+TITLE: Get Extra Module Path
+DESCRIPTION: Constructs and returns a path to a subdirectory or file within the module, relative to the module's root directory.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/module-methods
+
+LANGUAGE: php
+CODE:
+```
+$module->getExtraPath('Assets');
+```
+
+--------------------------------
+
+TITLE: Generate Laravel Module with nwidart/laravel-modules
+DESCRIPTION: This command generates a new module named 'Blog' using the nwidart/laravel-modules package. It creates a standard file structure for the module, including directories for controllers, models, providers, configuration, database files, resources (views, assets), and routes. This structure promotes modularity and organization within a Laravel project.
+
+SOURCE: https://laravelmodules.com/docs/12/getting-started/introduction
+
+LANGUAGE: shell
+CODE:
+```
+php artisan module:make Blog
+```
+
+--------------------------------
+
+TITLE: GET /app/{module}/edit/{id}
+DESCRIPTION: Displays the form for editing an existing module. Requires authentication.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: APIDOC
+CODE:
+```
+## GET /app/{module}/edit/{id}
+
+### Description
+Displays the form for editing an existing module.
+
+### Method
+GET
+
+### Endpoint
+`/app/{module}/edit/{id}`
+
+### Parameters
+#### Path Parameters
+- **module** (string) - Required - The identifier for the module.
+- **id** (integer) - Required - The ID of the module to edit.
+
+### Response
+#### Success Response (200)
+- HTML form for editing the specified module.
+```
+
+--------------------------------
+
+TITLE: Get Module Requirements
+DESCRIPTION: Retrieves an array listing the aliases of other modules that the current module depends on.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/module-methods
+
+LANGUAGE: php
+CODE:
+```
+$module->getRequires();
+```
+
+--------------------------------
+
+TITLE: Get Module Name in Snake Case
+DESCRIPTION: Fetches the module's name formatted in snake_case (e.g., my_module_name).
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/module-methods
+
+LANGUAGE: php
+CODE:
+```
+$module->getSnakeName();
+```
+
+--------------------------------
+
+TITLE: Module Configuration (module.json)
+DESCRIPTION: Presents the structure of the module.json file used to configure module details, providers, and files.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/creating-a-module
+
+LANGUAGE: json
+CODE:
+```
+{
+    "name": "Blog",
+    "alias": "blog",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\Blog\Providers\BlogServiceProvider"
+    ],
+    "files": []
+}
+```
+
+--------------------------------
+
+TITLE: Modified Controller Stub Content (No Docblocks)
+DESCRIPTION: This is an example of a modified `controllers.stub` file where the docblocks have been removed. This custom stub can be used to generate controllers without documentation comments.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: php
+CODE:
+```
+<?php
+ 
+namespace $CLASS_NAMESPACE$;
+ 
+use Illuminate\Contracts\Support\Renderable;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+ 
+class $CLASS$ extends Controller
+{
+    public function index()
+    {
+        return view('$LOWER_NAME$::index');
+    }
+ 
+    public function create()
+    {
+        return view('$LOWER_NAME$::create');
+    }
+ 
+    public function store(Request $request)
+    {
+        //
+    }
+ 
+
+```
+
+--------------------------------
+
+TITLE: Get Module Path
+DESCRIPTION: Retrieves the absolute path to a specified module within the Laravel project. The function appends the module name to the base module directory.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/helpers
+
+LANGUAGE: php
+CODE:
+```
+$path = module_path('Blog');
+
+$path = module_path('Blog');
+
+```
+
+--------------------------------
+
+TITLE: Get Module Path with Subpath
+DESCRIPTION: Retrieves the absolute path to a specific file or directory within a module. It appends a given string to the module's base path.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/helpers
+
+LANGUAGE: php
+CODE:
+```
+$path = module_path('Blog', 'Http/controllers/BlogController.php');
+
+$path = module_path('Blog', 'Http/controllers/BlogController.php');
+
+```
+
+--------------------------------
+
+TITLE: Create a Plain Module using Artisan Flags
+DESCRIPTION: Shows how to create a module without default resources (controller, seed class, etc.) using the `--plain` or `-p` flag.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/creating-a-module
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:make Blog --plain
+```
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:make Blog -p
+```
+
+--------------------------------
+
+TITLE: Create an API Module using Artisan Flag
+DESCRIPTION: Illustrates how to create a module specifically for API usage with the `--api` flag.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/creating-a-module
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:make Blog --api
+```
+
+--------------------------------
+
+TITLE: Add Remote Origin and Push to GitHub
+DESCRIPTION: Configures the Git remote to point to a GitHub repository and pushes the initial commit to the main branch. This is typically done once to establish the connection.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/publishing-modules
+
+LANGUAGE: bash
+CODE:
+```
+git remote add origin git@github.com:username/quotes-module.git
+git push -u origin main
+```
+
+--------------------------------
+
+TITLE: Build Assets with Vite
+DESCRIPTION: Compiles all front-end assets (CSS, JavaScript) for production.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/compiling-assets
+
+LANGUAGE: bash
+CODE:
+```
+npm run build
+
+npm run build
+```
+
+--------------------------------
+
+TITLE: Publish Laravel Permission Migrations and Config
+DESCRIPTION: Publishes the necessary migration files and configuration settings for the Spatie Laravel Permission package. This command integrates the package's database structure and settings into your project.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/spatie-laravel-permission
+
+LANGUAGE: bash
+CODE:
+```
+php artisan vendor:publish --provider="Spatie\Permission\PermissionServiceProvider"
+```
+
+--------------------------------
+
+TITLE: Enable a Laravel Module
+DESCRIPTION: Command to enable a specific module in Laravel Modules. This command also creates the `module_statuses.json` file if it doesn't exist, initializing module statuses.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/configuration
+
+LANGUAGE: bash
+CODE:
+```
+php artisan module:enable ModuleName
+```
+
+--------------------------------
+
+TITLE: Module Folder Structure
+DESCRIPTION: Displays the default file and folder structure for a newly created Laravel module.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/creating-a-module
+
+LANGUAGE: directory
+CODE:
+```
+Modules/
+  ├── Blog/
+      ├──app
+          ├── Http/
+              ├── Controllers/
+                  BlogController.php
+          ├── Providers/
+              ├── BlogServiceProvider.php
+              ├── RouteServiceProvider.php
+     ├── config/
+          ├──config.php
+     ├── database/
+          ├── factories/
+          ├── migrations/
+          ├── seeders/
+              ├── BlogDatabaseSeeder.php
+      ├── resources/
+          ├── assets/
+          ├── views/
+      ├── routes/
+          ├── api.php
+          ├── web.php
+      ├── tests/
+      ├── composer.json
+      ├── module.json
+      ├── package.json
+      ├── vite.config.js
+```
+
+--------------------------------
+
+TITLE: Run All PHPUnit Tests
+DESCRIPTION: This command executes all defined test suites configured in the PHPUnit XML file, including unit, feature, and module tests.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/tests
+
+LANGUAGE: bash
+CODE:
+```
+vendor/bin/phpunit
+```
+
+--------------------------------
+
+TITLE: Add Custom Commands
+DESCRIPTION: Shows how to add custom console commands to the package by merging them with the default commands provided by the ConsoleServiceProvider.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/configuration
+
+LANGUAGE: php
+CODE:
+```
+'commands' => ConsoleServiceProvider::defaultCommands()
+    ->merge([
+        // New commands go here
+    ])->toArray(),
+```
+
+--------------------------------
+
+TITLE: Add and Commit Files to Git
+DESCRIPTION: Stages all changes in the current directory and commits them with a descriptive message, creating the initial commit for the repository.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/publishing-modules
+
+LANGUAGE: bash
+CODE:
+```
+git add .
+git commit -m 'first commit'
+```
+
+--------------------------------
+
+TITLE: Running Laravel Mix Tasks
+DESCRIPTION: Executes Laravel Mix tasks using npm scripts. 'npm run dev' compiles assets for development, and 'npm run production' compiles and optimizes assets for deployment.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/compiling-assets
+
+LANGUAGE: bash
+CODE:
+```
+npm run dev
+
+pm run production
+```
+
+--------------------------------
+
+TITLE: Scan Modules
+DESCRIPTION: Scans the configured paths for available modules.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::scan();
+```
+
+--------------------------------
+
+TITLE: Add Bitbucket Remote Origin
+DESCRIPTION: Connects the local Git repository to a remote repository hosted on Bitbucket by adding the remote origin URL.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/publishing-modules
+
+LANGUAGE: bash
+CODE:
+```
+git remote add origin git@bitbucket.org:username/quotes-module.git
+```
+
+--------------------------------
+
+TITLE: Publish Laravel Modules Livewire Configuration
+DESCRIPTION: Publishes the configuration file for the 'laravel-modules-livewire' package using Artisan.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/livewire
+
+LANGUAGE: bash
+CODE:
+```
+php artisan vendor:publish --provider="Mhmiton\LaravelModulesLivewire\LaravelModulesLivewireServiceProvider"
+```
+
+--------------------------------
+
+TITLE: Complete Laravel Module Stub Configuration
+DESCRIPTION: Comprehensive configuration for Laravel Modules, defining stub file paths, replacements for dynamic content, and enabling/disabling features like gitkeep. This allows deep customization of module generation.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/configuration
+
+LANGUAGE: php
+CODE:
+```
+'stubs' => [
+    'enabled' => false,
+    'path' => base_path('vendor/nwidart/laravel-modules/src/Commands/stubs'),
+    'files' => [
+        'routes/web' => 'routes/web.php',
+        'routes/api' => 'routes/api.php',
+        'views/index' => 'resources/views/index.blade.php',
+        'views/master' => 'resources/views/layouts/master.blade.php',
+        'scaffold/config' => 'config/config.php',
+        'composer' => 'composer.json',
+        'assets/js/app' => 'resources/assets/js/app.js',
+        'assets/sass/app' => 'resources/assets/sass/app.scss',
+        'vite' => 'vite.config.js',
+        'package' => 'package.json',
+    ],
+    'replacements' => [
+        'routes/web' => ['LOWER_NAME', 'STUDLY_NAME', 'MODULE_NAMESPACE', 'CONTROLLER_NAMESPACE'],
+        'routes/api' => ['LOWER_NAME', 'STUDLY_NAME', 'MODULE_NAMESPACE', 'STUDLY_NAME', 'CONTROLLER_NAMESPACE'],
+        'vite' => ['LOWER_NAME'],
+        'json' => ['LOWER_NAME', 'STUDLY_NAME', 'MODULE_NAMESPACE', 'PROVIDER_NAMESPACE'],
+        'views/index' => ['LOWER_NAME'],
+        'views/master' => ['LOWER_NAME', 'STUDLY_NAME'],
+        'scaffold/config' => ['STUDLY_NAME'],
+        'composer' => [
+            'LOWER_NAME',
+            'STUDLY_NAME',
+            'VENDOR',
+            'AUTHOR_NAME',
+            'AUTHOR_EMAIL',
+            'MODULE_NAMESPACE',
+            'PROVIDER_NAMESPACE',
+        ],
+    ],
+    'gitkeep' => true,
+]
+```
+
+--------------------------------
+
+TITLE: Rendering Views with Custom Namespaces (PHP)
+DESCRIPTION: Illustrates how to render views using the custom module namespace 'blog'. This enables modular view organization and access within the Laravel application.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/custom-namespaces
+
+LANGUAGE: php
+CODE:
+```
+view('blog::index')
+
+view('blog::partials.sidebar')
+```
+
+--------------------------------
+
+TITLE: Enable, Migrate, and Seed Laravel Module
+DESCRIPTION: Artisan commands to activate a module, run its database migrations, and seed its data. These commands are essential for integrating a module into the Laravel application.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/publishing-modules
+
+LANGUAGE: bash
+CODE:
+```
+php artisan module:enable moduleName
+php artisan module:migrate moduleName
+php artisan module:seed moduleName
+```
+
+--------------------------------
+
+TITLE: Create a New Module using Artisan
+DESCRIPTION: Demonstrates the artisan command to create a new module with a specified name. It also shows how to create multiple modules in a single command.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/creating-a-module
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:make posts
+```
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:make customers contacts users invoices quotes
+```
+
+--------------------------------
+
+TITLE: Navigate to Module Directory
+DESCRIPTION: Changes the current directory to the newly created module's directory.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/compiling-assets
+
+LANGUAGE: bash
+CODE:
+```
+cd Modules/Blog
+
+cd Modules/Blog
+```
+
+--------------------------------
+
+TITLE: Composer Merge Plugin: Enable confirmation prompt
+DESCRIPTION: When upgrading to v11 of the package, you may be prompted to enable the Composer Merge Plugin. Press 'y' to allow its execution, which is now required for merging composer files from modules.
+
+SOURCE: https://laravelmodules.com/docs/12/getting-started/upgrade
+
+LANGUAGE: bash
+CODE:
+```
+Do you trust "wikimedia/composer-merge-plugin" to execute code and wish to enable it now? (writes "allow-plugins" to composer.json) [y,n,d,?]
+```
+
+--------------------------------
+
+TITLE: Initialize Factory in Laravel Module Service Provider
+DESCRIPTION: This code sets up Laravel's factory instance within a module's service provider, specifying the directory where factories are located. This is necessary for using the factory pattern within your module. Assumes a module named 'Blog'.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/module-resources
+
+LANGUAGE: php
+CODE:
+```
+$this->app->singleton(Factory::class, function () {
+    return Factory::construct(__DIR__ . '/database/factories');
+});
+
+$this->app->singleton(Factory::class, function () {
+    return Factory::construct(__DIR__ . '/database/factories');
+});
+```
+
+--------------------------------
+
+TITLE: Configure Custom Livewire Modules
+DESCRIPTION: Shows how to configure custom modules in the `config/modules-livewire.php` file. This involves uncommenting and defining custom module configurations, including path and namespace. The configuration allows for specifying custom namespaces, view paths, and component registration names.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/livewire
+
+LANGUAGE: php
+CODE:
+```
+/*
+|--------------------------------------------------------------------------
+| Custom modules setup
+|--------------------------------------------------------------------------
+|
+*/
+ 
+// 'custom_modules' => [
+//     'Chat' => [
+//         'path' => base_path('libraries/Chat'),
+//         'module_namespace' => 'Libraries\\Chat',
+//         // 'namespace' => 'Http\\Livewire',
+//         // 'view' => 'Resources/views/livewire',
+//         // 'name_lower' => 'chat',
+//     ],
+// ],
+
+/*
+|--------------------------------------------------------------------------
+| Custom modules setup
+|--------------------------------------------------------------------------
+|
+*/
+
+// 'custom_modules' => [
+//     'Chat' => [
+//         'path' => base_path('libraries/Chat'),
+//         'module_namespace' => 'Libraries\\Chat',
+//         // 'namespace' => 'Http\\Livewire',
+//         // 'view' => 'Resources/views/livewire',
+//         // 'name_lower' => 'chat',
+//     ],
+// ]
+```
+
+--------------------------------
+
+TITLE: Create New Module with Artisan
+DESCRIPTION: Creates a new module directory and boilerplate files for a custom module using the Artisan command. This is useful for organizing features like roles and permissions within specific application modules.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/spatie-laravel-permission
+
+LANGUAGE: bash
+CODE:
+```
+php artisan module:make Roles
+```
+
+--------------------------------
+
+TITLE: Running Vite Build and Development Commands
+DESCRIPTION: Provides the npm commands to compile and watch for changes in module assets using Vite. 'npm run build' compiles assets for production, while 'npm run dev' enables hot-reloading for development.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/compiling-assets
+
+LANGUAGE: bash
+CODE:
+```
+npm run build
+```
+
+LANGUAGE: bash
+CODE:
+```
+npm run dev
+```
+
+--------------------------------
+
+TITLE: Publish and Merge Configuration Files in Laravel Module
+DESCRIPTION: This snippet shows how to publish a configuration file to the Laravel config directory and merge it with existing configurations. It's essential for making module-specific settings available globally. Assumes a module named 'Blog'.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/module-resources
+
+LANGUAGE: php
+CODE:
+```
+$this->publishes([
+    __DIR__.'/../config/config.php' => config_path('blog.php'),
+], 'config');
+$this->mergeConfigFrom(
+    __DIR__.'/../config/config.php',
+    'blog'
+);
+
+$this->publishes([
+    __DIR__.'/../config/config.php' => config_path('blog.php'),
+], 'config');
+$this->mergeConfigFrom(
+    __DIR__.'/../config/config.php',
+    'blog'
+);
+```
+
+--------------------------------
+
+TITLE: Autoloading: Module composer.json for new modules
+DESCRIPTION: Newly generated modules will have their `composer.json` files configured with specific PSR-4 autoloading paths, allowing classes to be loaded from a dedicated folder within the module.
+
+SOURCE: https://laravelmodules.com/docs/12/getting-started/upgrade
+
+LANGUAGE: json
+CODE:
+```
+"autoload": {
+    "psr-4": {
+        "Modules\Blog\": "app/",
+        "Modules\Blog\Database\Factories\": "database/factories/",
+        "Modules\Blog\Database\Seeders\": "database/seeders/"
+    }
+},
+"autoload-dev": {
+    "psr-4": {
+        "Modules\Blog\Tests\": "tests/"
+    }
+}
+```
+
+--------------------------------
+
+TITLE: Run all PestPHP tests or filtered tests
+DESCRIPTION: Commands to run the entire PestPHP test suite or to filter tests by name or module using the `--filter` flag.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/tests
+
+LANGUAGE: bash
+CODE:
+```
+vendor/bin/pest
+```
+
+LANGUAGE: bash
+CODE:
+```
+vendor/bin/pest --filter 'contacts'
+```
+
+--------------------------------
+
+TITLE: Load Config and Service Provider in Lumen
+DESCRIPTION: This code demonstrates how to load the 'modules' configuration and register the Lumen service provider for the laravel-modules package within the 'bootstrap/app.php' file in a Lumen project.
+
+SOURCE: https://laravelmodules.com/docs/12/getting-started/lumen
+
+LANGUAGE: php
+CODE:
+```
+$app->configure('modules');
+$app->register(
+    \Nwidart\Modules\LumenModulesServiceProvider::class
+)
+```
+
+--------------------------------
+
+TITLE: Accessing Configuration with Custom Namespaces (PHP)
+DESCRIPTION: Shows how to retrieve configuration values using the custom module namespace 'blog'. This facilitates module-specific configuration management.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/custom-namespaces
+
+LANGUAGE: php
+CODE:
+```
+Config::get('blog.name')
+```
+
+--------------------------------
+
+TITLE: Show Module Model Attributes and Relations
+DESCRIPTION: Provides a detailed overview of a module's model, including its attributes and defined relations. This command is helpful for understanding the data structure and relationships within a module.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/artisan-commands
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:show-model Blog
+```
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:show-model Blog
+```
+
+--------------------------------
+
+TITLE: Create New Module with Vite Assets
+DESCRIPTION: This command generates a new module and sets up initial assets and the vite.config.js configuration file for it.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/compiling-assets
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:make Blog
+
+php artisan module:make Blog
+```
+
+--------------------------------
+
+TITLE: Register Modules
+DESCRIPTION: Registers all available modules.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::register();
+```
+
+--------------------------------
+
+TITLE: Publish Configuration and Stubs
+DESCRIPTION: Publishes the configuration file and stubs for the module generator. This allows for customization of module templates and settings.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/laravel-module-generator
+
+LANGUAGE: bash
+CODE:
+```
+php artisan vendor:publish --provider="Dcblogdev\ModuleGenerator\ModuleGeneratorServiceProvider"
+```
+
+--------------------------------
+
+TITLE: Module Controller Actions
+DESCRIPTION: Demonstrates a basic controller for a module, handling index, create, store, and edit actions. It interacts with the module's Eloquent model and views.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: php
+CODE:
+```
+<?php
+
+namespace Modules\{Module}\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Modules\{Module}\Models\{Model};
+
+class {Module}Controller extends Controller
+{
+    public function index()
+    {
+        ${module} = {Model}::get();
+
+        return view('{module}::index', compact('{module}'));
+    }
+
+    public function create()
+    {
+        return view('{module}::create');
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string'
+        ]);
+
+        {Model}::create([
+            'name' => $request->input('name')
+        ]);
+
+        return redirect(route('app.{module}.index'));
+    }
+
+    public function edit($id)
+    {
+        ${model} = {Model}::findOrFail($id);
+
+        return view('{module}::edit', compact('{model}'));
+    }
+
+
+```
+
+--------------------------------
+
+TITLE: Include Files in Module Configuration
+DESCRIPTION: Demonstrates how to specify files to be included within the module's configuration using the 'files' array in module.json.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/creating-a-module
+
+LANGUAGE: json
+CODE:
+```
+{
+    "files": [
+      "start.php"
+    ]
+}
+```
+
+--------------------------------
+
+TITLE: Create Livewire Component for Contacts Module
+DESCRIPTION: This command generates a new Livewire component named 'Feedback' within the 'Contacts' module. It creates the necessary class file and Blade view, along with a Livewire tag for embedding.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/livewire
+
+LANGUAGE: bash
+CODE:
+```
+php artisan module:make-livewire Feedback Contacts
+```
+
+--------------------------------
+
+TITLE: Register Multi-Word Livewire Component
+DESCRIPTION: Registers a Livewire component with a multi-word class name, using hyphens in the component name.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/livewire
+
+LANGUAGE: php
+CODE:
+```
+Livewire::component('contacts::contact-form', ContactForm::class);
+```
+
+--------------------------------
+
+TITLE: Livewire Component Blade View
+DESCRIPTION: This is the Blade view for the Livewire component. It contains simple HTML to confirm that the component is loaded and displays its origin module.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/livewire
+
+LANGUAGE: html
+CODE:
+```
+<div>
+    <h3>The <code>Feedback</code> livewire component is loaded from the  <code>Contacts</code> module.</h3>
+</div>
+```
+
+--------------------------------
+
+TITLE: Base Module Structure Overview
+DESCRIPTION: Provides a visual representation of the standard file and directory structure for a base module within the Laravel Modules package. This structure helps organize module-specific code.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: text
+CODE:
+```
+base-module
+  config
+    config.php
+  app/Http
+    Controllers
+        ModuleController.php
+    app/Models
+        Model.php
+    app/Providers
+        ModuleServiceProvider.php
+        RouteServiceProvider.php
+  database
+    factories
+        ModelFactory.php
+    migrations
+        create_module_table.php
+    seeders
+        ModelDatabaseSeeder.php
+  resources
+    assets
+        js
+            app.js
+        sass
+    views
+        create.blade.php
+        edit.blade.php
+        index.blade.php
+  routes
+    api.php
+    web.php
+  tests
+    Feature
+        ModuleTest.php
+    Unit
+  composer.json
+  module.json
+  package.json
+  vite.config.js
+```
+
+--------------------------------
+
+TITLE: Autoloading: Configure `composer.json` with merge-plugin
+DESCRIPTION: To enable automatic autoloading of module classes, configure the `extra.merge-plugin.include` section in your root `composer.json` file to include module composer files.
+
+SOURCE: https://laravelmodules.com/docs/12/getting-started/upgrade
+
+LANGUAGE: json
+CODE:
+```
+"extra": {
+    "laravel": {
+        "dont-discover": []
+    },
+    "merge-plugin": {
+        "include": [
+            "Modules/*/composer.json"
+        ]
+    }
+},
+```
+
+--------------------------------
+
+TITLE: Find Module or Throw Exception
+DESCRIPTION: Finds a module by its name, returning the Module instance. Throws `Nwidart\Modules\Exeptions\ModuleNotFoundException` if the module does not exist.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::findOrFail('module-name');
+```
+
+--------------------------------
+
+TITLE: Import Facade
+DESCRIPTION: Imports the Module facade for use in Laravel applications. This is a prerequisite for calling any module-related methods.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+use Nwidart\Modules\Facades\Module;
+```
+
+--------------------------------
+
+TITLE: Publish module configuration files
+DESCRIPTION: Publishes the configuration files for a specific module. If no module is provided, it publishes all modules' configuration files.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/artisan-commands
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:publish-config Blog
+```
+
+--------------------------------
+
+TITLE: Call Macro from Module Repository
+DESCRIPTION: Calls a previously added macro from the module repository.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::hello();
+```
+
+--------------------------------
+
+TITLE: Laravel Controller Structure with Placeholders
+DESCRIPTION: Illustrates a typical controller structure in Laravel using placeholders for module and model names. This highlights how placeholders are integrated into namespaces, model usage, and view references.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: php
+CODE:
+```
+namespace Modules\{Module}\Http\Controllers;
+ 
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Modules\{Module}\Models\{Model};
+ 
+class {Module}Controller extends Controller
+{
+    public function index()
+    {
+        $ {module} = {Model}::get();
+ 
+        return view('{module}::index', compact('{module}'));
+    }
+}
+```
+
+--------------------------------
+
+TITLE: Autoloading: Module without 'App' folder
+DESCRIPTION: For existing modules that do not contain an 'App' folder, you can continue to use a simpler autoloading path where all classes are autoloaded from the module's root directory.
+
+SOURCE: https://laravelmodules.com/docs/12/getting-started/upgrade
+
+LANGUAGE: json
+CODE:
+```
+"autoload": {
+    "psr-4": {
+        "Modules\Blog\": ""
+    }
+}
+```
+
+--------------------------------
+
+TITLE: Configure Laravel Module Stubs: File Overrides
+DESCRIPTION: Configuration snippet for Laravel Modules, specifically showing how to comment out default stub files that should not be generated, such as frontend assets.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/configuration
+
+LANGUAGE: php
+CODE:
+```
+'files' => [
+    'routes/web' => 'routes/web.php',
+    'routes/api' => 'routes/api.php',
+    'views/index' => 'resources/views/index.blade.php',
+    'views/master' => 'resources/views/layouts/master.blade.php',
+    'scaffold/config' => 'config/config.php',
+    'composer' => 'composer.json',
+    //'assets/js/app' => 'resources/js/app.js',
+    //'assets/sass/app' => 'resources/css/app.css',
+    //'vite' => 'vite.config.js',
+    //'package' => 'package.json',
+]
+```
+
+--------------------------------
+
+TITLE: Create Module EventServiceProvider - PHP
+DESCRIPTION: Create a dedicated `EventServiceProvider` within your module to manage multiple events and their listeners. This follows the standard Laravel pattern.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/registering-module-events
+
+LANGUAGE: php
+CODE:
+```
+<?php
+
+namespace Modules\Blog\App\Providers;
+
+use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
+
+class EventServiceProvider extends ServiceProvider
+{
+    protected $listen = [];
+}
+```
+
+LANGUAGE: php
+CODE:
+```
+<?php
+
+namespace Modules\Blog\App\Providers;
+
+use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
+
+class EventServiceProvider extends ServiceProvider
+{
+    protected $listen = [];
+}
+```
+
+--------------------------------
+
+TITLE: Enable a Module
+DESCRIPTION: Marks the specified module as enabled, allowing it to be loaded and executed.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/module-methods
+
+LANGUAGE: php
+CODE:
+```
+$module->enable();
+```
+
+--------------------------------
+
+TITLE: Add Module-Specific Composer Dependencies
+DESCRIPTION: Shows how to add a package dependency to an individual module's composer.json file.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/creating-a-module
+
+LANGUAGE: json
+CODE:
+```
+{
+    "require": {
+        "dcblogdev/laravel-box": "^2.0"
+    }
+}
+```
+
+--------------------------------
+
+TITLE: Scan Additional Folders for Modules
+DESCRIPTION: Explains how to configure the package to scan additional folders for modules, beyond the default 'Modules' directory. This is useful for organizing modules in multiple locations.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/configuration
+
+LANGUAGE: php
+CODE:
+```
+'scan' => [
+    'enabled' => false,
+    'paths' => [
+        base_path('vendor/*/*'),
+    ],
+],
+```
+
+LANGUAGE: php
+CODE:
+```
+'scan' => [
+    'enabled' => true,
+    'paths' => [
+        base_path('ModulesCms'),
+        base_path('ModulesERP'),
+        base_path('ModulesShop'),
+    ],
+],
+```
+
+--------------------------------
+
+TITLE: Laravel Module Stub File Structure
+DESCRIPTION: Illustrates the directory structure for a Laravel Module stub, showing common subdirectories and configuration files that are typically included when creating a base module.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: text
+CODE:
+```
+stubs/
+    base-module/
+        app/Http
+        app/Models
+        app/Providers
+        config
+        database
+        resources
+        routes
+        tests
+        composer.json
+        module.json
+        package.json
+        vite.config.js
+```
+
+--------------------------------
+
+TITLE: Seed Roles in Laravel
+DESCRIPTION: This code snippet demonstrates how to seed roles like 'Admin' and 'User' into the application using Spatie's permission package. It utilizes the `firstOrCreate` method to ensure roles are only created if they don't already exist, making the seeder idempotent.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/spatie-laravel-permission
+
+LANGUAGE: php
+CODE:
+```
+use Spatie\Permission\Models\Role;
+
+Role::firstOrCreate(['name' => 'Admin']);
+Role::firstOrCreate(['name' => 'User']);
+```
+
+--------------------------------
+
+TITLE: Import Necessary Classes (PHP)
+DESCRIPTION: These `use` statements import the `Str` class from Illuminate Support for string manipulation (like singularization) and the `Filesystem` class from Symfony Components for file system operations.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: php
+CODE:
+```
+use Illuminate\Support\Str;
+use Symfony\Component\Filesystem\Filesystem as SymfonyFilesystem;
+```
+
+--------------------------------
+
+TITLE: Push Changes to Bitbucket
+DESCRIPTION: Uploads the local commits to the remote Bitbucket repository. The '-u' flag sets the upstream branch for future pushes.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/publishing-modules
+
+LANGUAGE: bash
+CODE:
+```
+git push -u origin main
+```
+
+--------------------------------
+
+TITLE: Module Manifest Configuration (JSON)
+DESCRIPTION: Specifies the configuration for a Laravel module, including its name, label, alias, description, keywords, and service provider.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: json
+CODE:
+```
+{
+    "name": "{Module}",
+    "label": "{Module}",
+    "alias": "{module}",
+    "description": "manage all {module}",
+    "keywords": ["{module}"],
+    "priority": 0,
+    "providers": [
+        "Modules\\{Module}\\Providers\\{Module}ServiceProvider"
+    ],
+    "files": []
+}
+```
+
+--------------------------------
+
+TITLE: Accessing Module Configuration Value
+DESCRIPTION: Illustrates how to access a configuration value from a module's configuration file using the `config()` helper function.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/configuration
+
+LANGUAGE: php
+CODE:
+```
+{{ config('books.name') }}
+```
+
+--------------------------------
+
+TITLE: Enable a Module
+DESCRIPTION: Enables a previously generated module. After enabling, you need to dump the autoloader for the changes to take effect.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/laravel-module-generator
+
+LANGUAGE: bash
+CODE:
+```
+php artisan module:enable ModuleName
+composer dump-autoload
+```
+
+--------------------------------
+
+TITLE: POST /app/{module}/create
+DESCRIPTION: Stores a new module in the system. Requires authentication.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: APIDOC
+CODE:
+```
+## POST /app/{module}/create
+
+### Description
+Stores a new module in the system.
+
+### Method
+POST
+
+### Endpoint
+`/app/{module}/create`
+
+### Parameters
+#### Path Parameters
+- **module** (string) - Required - The identifier for the module.
+
+#### Request Body
+- **name** (string) - Required - The name of the module.
+
+### Request Example
+```json
+{
+  "name": "New Module"
+}
+```
+
+### Response
+#### Success Response (302)
+- Redirects to the module index page.
+
+#### Error Response (422)
+- **errors** (object) - Contains validation errors if the request fails.
+```
+
+--------------------------------
+
+TITLE: Define Route for Livewire Feedback Component
+DESCRIPTION: This PHP code snippet shows how to define a web route for a Livewire full-page component. It uses the 'Feedback::class' directly in the route definition and applies middleware for web access and authentication.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/livewire
+
+LANGUAGE: php
+CODE:
+```
+<?php
+
+use Modules\Contacts\Http\Livewire\Feedback;
+
+Route::middleware(['web', 'auth'])->prefix('app/contacts')->group(function() {
+    Route::get('feedback', Feedback::class)->name('app.contacts.feedback');
+});
+```
+
+--------------------------------
+
+TITLE: Livewire Component Class Structure
+DESCRIPTION: This is a standard Livewire component class. It extends the LivewireComponent base class and defines a render method that returns the associated Blade view.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/livewire
+
+LANGUAGE: php
+CODE:
+```
+<?php
+
+namespace Modules\Contacts\Http\Livewire;
+
+use Livewire\Component;
+
+class Feedback extends Component
+{
+    public function render()
+    {
+        return view('contacts::livewire.feedback');
+    }
+}
+```
+
+--------------------------------
+
+TITLE: Generate Seed Class
+DESCRIPTION: Creates a database seeder class for a specified module, used to populate the database with dummy data.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/artisan-commands
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:make-seed seed_fake_blog_posts Blog
+```
+
+--------------------------------
+
+TITLE: Assign All Permissions to a Role in Laravel
+DESCRIPTION: This code illustrates how to assign all available permissions to a specific role. It first retrieves all permissions, extracts their IDs, and then uses the `syncPermissions` method on a role instance to update its associated permissions.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/spatie-laravel-permission
+
+LANGUAGE: php
+CODE:
+```
+$permissions = Permission::all()->pluck('id')->toArray();
+
+$role = Role::find(1);
+$role->syncPermissions($permissions);
+```
+
+--------------------------------
+
+TITLE: Create a module class
+DESCRIPTION: Creates a generic class file within a specified module.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/artisan-commands
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:make-class CustomClass Blog
+```
+
+--------------------------------
+
+TITLE: Update Command Signature and Description (PHP)
+DESCRIPTION: This snippet updates the `signature` and `description` properties of the `MakeModuleCommand`. The signature is set to 'make:module' for invocation, and the description clarifies its purpose: 'Create starter CRUD module'.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: php
+CODE:
+```
+protected $signature = 'make:module';
+protected $description = 'Create starter CRUD module';
+```
+
+--------------------------------
+
+TITLE: Render Multi-Word Livewire Component
+DESCRIPTION: Renders a Livewire component with a multi-word class name in a Blade view.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/livewire
+
+LANGUAGE: blade
+CODE:
+```
+<livewire:contacts::contact-form />
+```
+
+--------------------------------
+
+TITLE: Loading Versioned Assets with mix() in Blade
+DESCRIPTION: Shows how to use the global mix() function in Blade views to automatically load versioned and hashed asset files (CSS and JS) generated by Laravel Mix.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/compiling-assets
+
+LANGUAGE: blade
+CODE:
+```
+// Modules/Blog/Resources/views/layouts/master.blade.php
+ 
+<link rel="stylesheet" href="{{ mix('css/blog.css') }}">
+ 
+<script src="{{ mix('js/blog.js') }}"></script>
+```
+
+--------------------------------
+
+TITLE: Migrate Module Database
+DESCRIPTION: Executes the database migrations for a specified module. If no module is provided, it runs migrations for all modules in the project. This command is essential for managing database schema changes.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/artisan-commands
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:migrate Blog
+```
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:migrate Blog
+```
+
+--------------------------------
+
+TITLE: Configure phpunit.xml for Module Feature and Unit Tests
+DESCRIPTION: This configuration adds wildcard include paths to the phpunit.xml file, allowing PHPUnit to discover and run tests located within the Feature and Unit directories of each module. This avoids manual configuration for each new module.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/tests
+
+LANGUAGE: xml
+CODE:
+```
+<testsuite name="Modules">
+    <directory suffix="Test.php">./Modules/*/tests/Feature</directory>
+    <directory suffix="Test.php">./Modules/*/tests/Unit</directory>
+</testsuite>
+```
+
+--------------------------------
+
+TITLE: Vite Configuration Paths (JavaScript)
+DESCRIPTION: Defines the paths for assets to be processed by Vite, including SCSS and JavaScript files for the module's frontend.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: javascript
+CODE:
+```
+export const paths = [
+   'Modules/{Module}/resources/assets/sass/app.scss',
+   'Modules/{Module}/resources/assets/js/app.js',
+];
+```
+
+--------------------------------
+
+TITLE: Force Create Livewire Component
+DESCRIPTION: Generates a Livewire component, forcing creation even if the class already exists.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/livewire
+
+LANGUAGE: bash
+CODE:
+```
+php artisan module:make-livewire Pages/AboutPage Core --force
+```
+
+--------------------------------
+
+TITLE: Seed a module
+DESCRIPTION: Seeds the specified module's database. If no module is provided, it seeds all modules.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/artisan-commands
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:seed Blog
+```
+
+--------------------------------
+
+TITLE: Generate multiple modules
+DESCRIPTION: Generates boilerplate files and directory structures for multiple modules simultaneously.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/artisan-commands
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:make Blog User Auth
+```
+
+--------------------------------
+
+TITLE: MakeModuleCommand Class Structure (PHP)
+DESCRIPTION: This is the basic structure of the `MakeModuleCommand` class in PHP. It extends Laravel's `Command` class and includes properties for signature and description, along with the `handle` method where the command's logic will reside.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: php
+CODE:
+```
+<?php
+ 
+declare(strict_types=1);
+ 
+namespace App\Console\Commands;
+ 
+use Illuminate\Console\Command;
+ 
+class MakeModuleCommand extends Command
+{
+    protected $signature = 'command:name';
+    protected $description = 'Command description';
+ 
+    public function __construct()
+    {
+        parent::__construct();
+    }
+ 
+    public function handle()
+    {
+        return 0;
+    }
+}
+```
+
+--------------------------------
+
+TITLE: Composer Package Configuration (JSON)
+DESCRIPTION: Defines the package configuration for a Laravel module, including name, description, author details, autoloading configurations, and development dependencies.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: json
+CODE:
+```
+{
+    "name": "dcblogdev/{module}",
+    "description": "",
+    "authors": [
+        {
+            "name": "David Carr",
+            "email": "dave@dcblog.dev"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+ 
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\{Module}\": "app/",
+            "Modules\\{Module}\\Database\\Factories\": "database/factories/",
+            "Modules\\{Module}\\Database\\Seeders\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\{Module}\\Tests\": "tests/"
+        }
+    }
+}
+```
+
+--------------------------------
+
+TITLE: Register path.public for Lumen in Laravel Modules
+DESCRIPTION: This snippet shows how to register the 'path.public' binding in Lumen's 'bootstrap/app.php' file before loading the service provider. This is necessary because Lumen does not define 'path.public' by default, which is used by the laravel-modules package.
+
+SOURCE: https://laravelmodules.com/docs/12/getting-started/lumen
+
+LANGUAGE: php
+CODE:
+```
+$app->bind('path.public', function() {
+    return __DIR__ . '/public/';
+});
+```
+
+--------------------------------
+
+TITLE: Composer File Template
+DESCRIPTION: Demonstrates how to customize the composer.json file template when generating new modules. This includes setting the vendor and author details.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/configuration
+
+LANGUAGE: php
+CODE:
+```
+'composer' => [
+    'vendor' => 'nwidart',
+    'author' => [
+        'name' => 'Nicolas Widart',
+        'email' => 'n.widart@gmail.com',
+    ],
+]
+```
+
+--------------------------------
+
+TITLE: Generate a module helper class
+DESCRIPTION: Generates a helper class file for a specific module.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/artisan-commands
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:make-helper StringHelper Blog
+```
+
+--------------------------------
+
+TITLE: Configure Main Vite Config for All Module Assets
+DESCRIPTION: Updates the main vite.config.js to load and compile assets from all enabled modules. It uses a helper function to collect asset paths and then configures the laravel-vite-plugin.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/compiling-assets
+
+LANGUAGE: javascript
+CODE:
+```
+import {defineConfig} from 'vite';
+import laravel from 'laravel-vite-plugin';
+import collectModuleAssetsPaths from './vite-module-loader.js';
+ 
+async function getConfig() {
+    const paths = [
+        'resources/css/app.css',
+        'resources/js/app.js',
+    ];
+    const allPaths = await collectModuleAssetsPaths(paths, 'Modules');
+ 
+    return defineConfig({
+        plugins: [
+            laravel({
+                input: allPaths,
+                refresh: true,
+            })
+        ]
+    });
+}
+ 
+export default getConfig();
+
+import {defineConfig} from 'vite';
+import laravel from 'laravel-vite-plugin';
+import collectModuleAssetsPaths from './vite-module-loader.js';
+
+async function getConfig() {
+    const paths = [
+        'resources/css/app.css',
+        'resources/js/app.js',
+    ];
+    const allPaths = await collectModuleAssetsPaths(paths, 'Modules');
+
+    return defineConfig({
+        plugins: [
+            laravel({
+                input: allPaths,
+                refresh: true,
+            })
+        ]
+    });
+}
+
+export default getConfig();
+```
+
+--------------------------------
+
+TITLE: Find a Specific Module
+DESCRIPTION: Finds a module by its name. Returns the Module instance or throws an exception if not found.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::find('name');
+// OR
+Module::get('name');
+```
+
+--------------------------------
+
+TITLE: Create a module channel class
+DESCRIPTION: Creates a new channel class for a specific module, often used for broadcasting events.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/artisan-commands
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:make-channel NotificationChannel Blog
+```
+
+--------------------------------
+
+TITLE: Publish module migration files
+DESCRIPTION: Publishes the migration files for a specific module. If no module is provided, it publishes all modules' migration files.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/artisan-commands
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:publish-migration Blog
+```
+
+--------------------------------
+
+TITLE: Module Database Seeder
+DESCRIPTION: A database seeder class for a module, intended to populate the database with initial data. It uses Laravel's Model::unguard() for easier seeding.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: php
+CODE:
+```
+<?php
+
+namespace Modules\{Module}\Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use Illuminate\Database\Eloquent\Model;
+
+class {Module}DatabaseSeeder extends Seeder
+{
+    public function run()
+    {
+        Model::unguard();
+
+        // $this->call("OthersTableSeeder");
+    }
+}
+```
+
+--------------------------------
+
+TITLE: Render Module Assets in Layout
+DESCRIPTION: Includes compiled CSS and JavaScript assets for the module into your layout file automatically. This uses a helper provided by the Laravel Modules package.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/compiling-assets
+
+LANGUAGE: php
+CODE:
+```
+@vite(NwidartModulesModule::getAssets())
+
+@vite(NwidartModulesModule::getAssets())
+```
+
+--------------------------------
+
+TITLE: Create and Assign Admin Role to User in Laravel
+DESCRIPTION: This PHP code snippet shows how to create a default user if they don't exist and assign them the 'Admin' role. It clears the permission cache before creating the user and assigning the role, ensuring proper role-based access control.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/spatie-laravel-permission
+
+LANGUAGE: php
+CODE:
+```
+public function run()
+{
+    app()['cache']->forget('spatie.permission.cache');
+
+    $admin = User::firstOrCreate([
+        'name' => 'Joe',
+        'slug' => 'Bloggs',
+        'email' => 'j.bloggs@domain.com'
+    ],
+    [
+        'password' => bcrypt('a-random-password')
+    ]);
+
+    $admin->assignRole('Admin');
+}
+```
+
+--------------------------------
+
+TITLE: Generate Route Service Provider for Module
+DESCRIPTION: Generates the route service provider for a specified module. This command helps in organizing routes by module.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/artisan-commands
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:route-provider Blog
+```
+
+--------------------------------
+
+TITLE: Create a Disabled Module using Artisan Flags
+DESCRIPTION: Demonstrates how to create a module that is not enabled by default using the `--disabled` or `-d` flag.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/creating-a-module
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:make Blog --disabled
+```
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:make Blog -d
+```
+
+--------------------------------
+
+TITLE: Laravel Command to Create Module Stub Files
+DESCRIPTION: This PHP code defines a Laravel Console Command (`MakeModuleCommand`) that prompts the user for a module name and its corresponding model name. It then confirms the names and initiates the module generation process. Dependencies include Illuminate Console Command and Illuminate Support Str.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: php
+CODE:
+```
+<?php
+
+namespace App\Console\Commands;
+
+use Illuminate\Console\Command;
+use Illuminate\Support\Str;
+use Symfony\Component\Filesystem\Filesystem as SymfonyFilesystem;
+
+class MakeModuleCommand extends Command
+{
+    protected $signature = 'make:module';
+    protected $description = 'Create starter CRUD module';
+
+    public function handle()
+    {
+        $this->container['name'] = ucwords($this->ask('Please enter the name of the Module'));
+
+        if (strlen($this->container['name']) == 0) {
+            $this->error("\nModule name cannot be empty.");
+        } else {
+            $this->container['model'] = ucwords(Str::singular($this->container['name']));
+
+            if ($this->confirm("Is '{$this->container['model']}' the correct name for the Model?", 'yes')) {
+                $this->comment('You have provided the following information:');
+                $this->comment('Name:  ' . $this->container['name']);
+                $this->comment('Model: ' . $this->container['model']);
+
+                if ($this->confirm('Do you wish to continue?', 'yes')) {
+                    $this->comment('Success!');
+                    $this->generate();
+                } else {
+                    return false;
+                }
+
+                return true;
+            } else {
+                $this->handle();
+            }
+        }
+
+        $this->info('Starter '.$this->container['name'].' module installed successfully.');
+    }
+
+    protected function generate()
+    {
+        $module     = $this->container['name'];
+        $model      = $this->container['model'];
+        $Module     = $module;
+        $module     = strtolower($module);
+        $Model      = $model;
+        $targetPath = base_path('Modules/'. $Module);
+
+        //copy folders
+        $this->copy(base_path('stubs/base-module'), $targetPath);
+
+        //replace contents
+        $this->replaceInFile($targetPath.'/config/config.php');
+        $this->replaceInFile($targetPath.'/database/factories/ModelFactory.php');
+        $this->replaceInFile($targetPath.'/database/migrations/create_module_table.php');
+        $this->replaceInFile($targetPath.'/database/seeders/ModelDatabaseSeeder.php');
+        $this->replaceInFile($targetPath.'/app/Http/Controllers/ModuleController.php');
+        $this->replaceInFile($targetPath.'/app/Models/Model.php');
+        $this->replaceInFile($targetPath.'/app/Providers/ModuleServiceProvider.php');
+        $this->replaceInFile($targetPath.'/app/Providers/RouteServiceProvider.php');
+        $this->replaceInFile($targetPath.'/resources/views/create.blade.php');
+        $this->replaceInFile($targetPath.'/resources/views/edit.blade.php');
+        $this->replaceInFile($targetPath.'/resources/views/index.blade.php');
+        $this->replaceInFile($targetPath.'/routes/api.php');
+        $this->replaceInFile($targetPath.'/routes/web.php');
+        $this->replaceInFile($targetPath.'/tests/Feature/ModuleTest.php');
+        $this->replaceInFile($targetPath.'/composer.json');
+        $this->replaceInFile($targetPath.'/module.json');
+        $this->replaceInFile($targetPath.'/vite.config.js');
+
+        //rename
+        $this->rename($targetPath.'/database/factories/ModelFactory.php', $targetPath.'/database/factories/'.$Model.'Factory.php');
+        $this->rename($targetPath.'/database/migrations/create_module_table.php', $targetPath.'/database/migrations/create_'.$module.'_table.php', 'migration');
+        $this->rename($targetPath.'/database/seeders/ModelDatabaseSeeder.php', $targetPath.'/database/seeders/'.$Module.'DatabaseSeeder.php');
+        $this->rename($targetPath.'/app/Http/Controllers/ModuleController.php', $targetPath.'/app/Http/Controllers/'.$Module.'Controller.php');
+        $this->rename($targetPath.'/app/Models/Model.php', $targetPath.'/Models/'.$Model.'.php');
+        $this->rename($targetPath.'/app/Providers/ModuleServiceProvider.php', $targetPath.'/app/Providers/'.$Module.'ServiceProvider.php');
+    }
+
+    protected function replaceInFile(string $path)
+    {
+        $model = $this->container['model'];
+        $types = [
+            '{module_}' => null,
+            '{module-}' => null,
+            '{Module}' => $name,
+            '{module}' => strtolower($name),
+            '{Model}' => $model,
+            '{model}' => strtolower($model)
+        ];
+
+        foreach($types as $key => $value) {
+            if (file_exists($path)) {
+
+                if ($key == "module_") {
+                    $parts = preg_split('/(?=[A-Z])/', $name, -1, PREG_SPLIT_NO_EMPTY);
+                    $parts = array_map('strtolower', $parts);
+                    $value = implode('_', $parts);
+                }
+
+                if ($key == 'module-') {
+                    $parts = preg_split('/(?=[A-Z])/', $name, -1, PREG_SPLIT_NO_EMPTY);
+                    $parts = array_map('strtolower', $parts);
+                    $value = implode('-', $parts);
+                }
+
+                file_put_contents($path, str_replace($key, $value, file_get_contents($path)));
+            }
+        }
+    }
+}
+
+```
+
+--------------------------------
+
+TITLE: Create Permission with Module Association
+DESCRIPTION: Creates a new permission entry, associating it with a specific module and guard name. This demonstrates how to use the 'module' field when creating permissions, typically within seeder classes.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/spatie-laravel-permission
+
+LANGUAGE: php
+CODE:
+```
+use Spatie\Permission\Models\Permission;
+
+Permission::firstOrCreate(['name' => 'View Dashboard', 'module' => 'Admin', 'guard_name' => 'web']);
+```
+
+--------------------------------
+
+TITLE: Register Livewire Component Manually
+DESCRIPTION: Manually register a Livewire component within the module's service provider. The `component()` method takes the view path and the Livewire class path as arguments.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/livewire
+
+LANGUAGE: php
+CODE:
+```
+Livewire::component('contacts::add', Add::class);
+```
+
+--------------------------------
+
+TITLE: Module Configuration
+DESCRIPTION: Defines the configuration file for a module, typically used to store module-specific settings like the module's name. It's a simple PHP array.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: php
+CODE:
+```
+<?php
+
+return [
+    'name' => '{Module}'
+];
+```
+
+--------------------------------
+
+TITLE: Generate Listener
+DESCRIPTION: Creates a new listener class for a specified module. Listeners handle events. Can be queued.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/artisan-commands
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:make-listener NotifyUsersOfANewPost Blog
+php artisan module:make-listener NotifyUsersOfANewPost Blog --event=PostWasCreated
+php artisan module:make-listener NotifyUsersOfANewPost Blog --event=PostWasCreated --queued
+```
+
+--------------------------------
+
+TITLE: Configure phpunit.xml for Code Coverage with Module Inclusion/Exclusion
+DESCRIPTION: This configuration defines the source directories for code coverage reports. It includes the main application directory and all module directories, while excluding specific subdirectories within modules (like config, database, resources, routes, and tests) to keep coverage reports focused and clean.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/tests
+
+LANGUAGE: xml
+CODE:
+```
+<source>
+    <include>
+        <directory suffix=".php">./app</directory>
+        <directory suffix=".php">./Modules</directory>
+    </include>
+    <exclude>
+        <directory suffix=".php">./Modules/*/config</directory>
+        <directory suffix=".php">./Modules/*/database</directory>
+        <directory suffix=".php">./Modules/*/resources</directory>
+        <directory suffix=".php">./Modules/*/routes</directory>
+        <directory suffix=".php">./Modules/*/tests</directory>
+    </exclude>
+</source>
+```
+
+--------------------------------
+
+TITLE: Enable Module
+DESCRIPTION: Enables a specific module by its name.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::enable('ModuleName');
+```
+
+--------------------------------
+
+TITLE: Module Event Constants Definition (PHP)
+DESCRIPTION: Defines the constants for various module lifecycle events within the ModuleEvent class. These constants represent distinct stages such as booting, enabling, disabling, creating, deleting, using, and unusing modules.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/registering-module-events
+
+LANGUAGE: php
+CODE:
+```
+class ModuleEvent
+{
+    const BOOT = 'boot';
+    const REGISTER = 'register';
+    const DISABLING = 'disabling';
+    const DISABLED = 'disabled';
+    const ENABLING = 'enabling';
+    const ENABLED = 'enabled';
+    const CREATING = 'creating';
+    const CREATED = 'created';
+    const DELETING = 'deleting';
+    const DELETED = 'deleted';
+    const USED = 'used';
+    const UNUSED = 'unused';
+}
+```
+
+--------------------------------
+
+TITLE: Publish Vite Assets for Module Loading
+DESCRIPTION: Publishes the necessary vite-module-loader.js file to the project root, which is required for Vite to load assets from modules.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/compiling-assets
+
+LANGUAGE: php
+CODE:
+```
+php artisan vendor:publish --provider="Nwidart\Modules\LaravelModulesServiceProvider" --tag="vite"
+
+php artisan vendor:publish --provider="Nwidart\Modules\LaravelModulesServiceProvider" --tag="vite"
+```
+
+--------------------------------
+
+TITLE: Find a Module by Name
+DESCRIPTION: Retrieves a module instance by its unique identifier (name). This is a fundamental step before calling other methods on a module.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/module-methods
+
+LANGUAGE: php
+CODE:
+```
+$module = Module::find('blog');
+```
+
+--------------------------------
+
+TITLE: Publish Laravel Stubs Command
+DESCRIPTION: This command is used to publish Laravel's default stub files to your project's root directory. These files can then be copied and modified for custom module generation.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: bash
+CODE:
+```
+php artisan stub:publish
+
+```
+
+--------------------------------
+
+TITLE: Autoloading: Remove 'Modules\' PSR-4 entry
+DESCRIPTION: From v11.0 onwards, the `"Modules\": "modules/"` PSR-4 autoloading entry in your `composer.json` is no longer required and should be deleted to avoid conflicts.
+
+SOURCE: https://laravelmodules.com/docs/12/getting-started/upgrade
+
+LANGUAGE: json
+CODE:
+```
+"autoload": {
+    "psr-4": {
+        "App\": "app/",
+        "Modules\": "modules/", <-- delete this
+        "Database\Factories\": "database/factories/",
+        "Database\Seeders\": "database/seeders/"
+    }
+
+}
+```
+
+--------------------------------
+
+TITLE: Configure EventServiceProvider Listeners - PHP
+DESCRIPTION: Define the `$listen` property in your module's `EventServiceProvider` to map events to their respective listeners.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/registering-module-events
+
+LANGUAGE: php
+CODE:
+```
+<?php
+
+namespace Modules\Blog\App\Events;
+
+use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
+
+class EventServiceProvider extends ServiceProvider
+{
+    protected $listen = [
+        BlogPostWasUpdatedEvent::class => [
+            NotifyAdminOfNewPostListener::class,
+        ],
+    ];
+}
+```
+
+LANGUAGE: php
+CODE:
+```
+<?php
+
+namespace Modules\Blog\App\Events;
+
+use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
+
+class EventServiceProvider extends ServiceProvider
+{
+    protected $listen = [
+        BlogPostWasUpdatedEvent::class => [
+            NotifyAdminOfNewPostListener::class,
+        ],
+    ];
+}
+```
+
+--------------------------------
+
+TITLE: Run Composer Dump-Autoload for Modules
+DESCRIPTION: Executes `composer dump-autoload` for a specific module or for all modules within the project. This command helps in updating the autoloader files after changes in class namespaces or file structures.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/artisan-commands
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:dump Blog
+```
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:dump Blog
+```
+
+--------------------------------
+
+TITLE: Configure Module-Specific Vite Config
+DESCRIPTION: Replaces the default vite.config.js content to specifically load assets from a particular module. Update the paths array to point to the correct CSS/JS files within the module.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/compiling-assets
+
+LANGUAGE: javascript
+CODE:
+```
+export const paths = [
+    'Modules/Blog/resources/assets/sass/app.scss',
+    'Modules/Blog/resources/assets/js/app.js',
+];
+
+export const paths = [
+    'Modules/Blog/resources/assets/sass/app.scss',
+    'Modules/Blog/resources/assets/js/app.js',
+];
+```
+
+--------------------------------
+
+TITLE: Schedule Module Commands
+DESCRIPTION: Schedules a custom module command to run at a specified frequency using Laravel's Task Scheduler. This is done within the module service provider's `boot` method, specifically within the `app->booted` closure.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/module-console-commands
+
+LANGUAGE: php
+CODE:
+```
+use Illuminate\Console\Scheduling\Schedule;
+```
+
+LANGUAGE: php
+CODE:
+```
+$this->app->booted(function () {
+    $schedule = $this->app->make(Schedule::class);
+    $schedule->command('tickets:import')->everyMinute();
+});
+```
+
+--------------------------------
+
+TITLE: Enable a module
+DESCRIPTION: Enables the specified module within the Laravel application.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/artisan-commands
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:enable Blog
+```
+
+--------------------------------
+
+TITLE: Handle Module Creation Logic in Handle Method (PHP)
+DESCRIPTION: This PHP code implements the core logic within the `handle` method of the `MakeModuleCommand`. It prompts the user for a module name, validates it, guesses the model name, asks for confirmation, displays provided details, and then calls a `generate` method upon final confirmation.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: php
+CODE:
+```
+public function handle()
+{
+  $this->container['name'] = ucwords($this->ask('Please enter the name of the Module'));
+ 
+  if (strlen($this->container['name']) == 0) {
+      $this->error("\nModule name cannot be empty.");
+  } else {
+      $this->container['model'] = ucwords(Str::singular($this->container['name']));
+ 
+      if ($this->confirm("Is '{$this->container['model']}' the correct name for the Model?", 'yes')) {
+          $this->comment('You have provided the following information:');
+          $this->comment('Name:  ' . $this->container['name']);
+          $this->comment('Model: ' . $this->container['model']);
+ 
+          if ($this->confirm('Do you wish to continue?', 'yes')) {
+              $this->comment('Success!');
+              $this->generate();
+          } else {
+              return false;
+          }
+ 
+          return true;
+      } else {
+          $this->handle();
+      }
+  }
+ 
+  $this->info('Starter '.$this->container['name'].' module installed successfully.');
+}
+```
+
+--------------------------------
+
+TITLE: Generate Resource and Resource Collection for Module
+DESCRIPTION: Generates a resource class for transforming model data for a specified module. It supports generating a resource collection with the `--collection` flag. The 'Transformers' folder may need configuration.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/artisan-commands
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:make-resource PostResource Blog
+php artisan module:make-resource PostResource Blog --collection
+```
+
+--------------------------------
+
+TITLE: PHPUnit Configuration for Laravel Modules
+DESCRIPTION: This XML configuration file defines the test suites and source directories for PHPUnit in a Laravel project with modules. It includes settings for unit, feature, and module tests, as well as environment variables for the testing environment.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/tests
+
+LANGUAGE: xml
+CODE:
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.0/phpunit.xsd" bootstrap="vendor/autoload.php"
+         colors="true" cacheDirectory=".phpunit.cache">
+    <testsuites>
+        <testsuite name="Unit">
+            <directory suffix="Test.php">./tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory suffix="Test.php">./tests/Feature</directory>
+        </testsuite>
+        <testsuite name="Modules">
+          <directory suffix="Test.php">./Modules/*/tests/Feature</directory>
+          <directory suffix="Test.php">./Modules/*/tests/Unit</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory suffix=".php">./app</directory>
+            <directory suffix=".php">./Modules</directory>
+        </include>
+        <exclude>
+            <directory suffix=".php">./Modules/*/config</directory>
+            <directory suffix=".php">./Modules/*/database</directory>
+            <directory suffix=".php">./Modules/*/resources</directory>
+            <directory suffix=".php">./Modules/*/routes</directory>
+            <directory suffix=".php">./Modules/*/tests</directory>
+        </exclude>
+    </source>
+    <php>
+        <env name="APP_ENV" value="testing"/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="CACHE_STORE" value="array"/>
+        <env name="DB_CONNECTION" value="sqlite"/>
+        <env name="DB_DATABASE" value=":memory:"/>
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="SESSION_DRIVER" value="array"/>
+        <env name="TELESCOPE_ENABLED" value="false"/>
+    </php>
+</phpunit>
+```
+
+--------------------------------
+
+TITLE: Module Unit Tests for CRUD Operations
+DESCRIPTION: Provides unit tests for verifying the functionality of a Laravel module, including listing, creating, editing, updating, and deleting modules. It uses Laravel's testing helpers and database assertions.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: PHP
+CODE:
+```
+<?php
+
+use Modules\{Module}\Models\{Model};
+
+uses(Tests\TestCase::class);
+
+test('can see {model} list', function() {
+    $this->authenticate();
+   $this->get(route('app.{module}.index'))->assertOk();
+});
+
+test('can see {model} create page', function() {
+    $this->authenticate();
+   $this->get(route('app.{module}.create'))->assertOk();
+});
+
+test('can create {model}', function() {
+    $this->authenticate();
+   $this->post(route('app.{module}.store', [
+       'name' => 'Joe'
+   ]))->assertRedirect(route('app.{module}.index'));
+
+   $this->assertDatabaseCount('{module}', 1);
+});
+
+test('can see {model} edit page', function() {
+    $this->authenticate();
+    ${model} = {Model}::factory()->create();
+    $this->get(route('app.{module}.edit', ${model}->id))->assertOk();
+});
+
+test('can update {model}', function() {
+    $this->authenticate();
+    ${model} = {Model}::factory()->create();
+    $this->patch(route('app.{module}.update', ${model}->id), [
+        'name' => 'Joe Smith'
+    ])->assertRedirect(route('app.{module}.index'));
+
+    $this->assertDatabaseHas('{module}', ['name' => 'Joe Smith']);
+});
+
+test('can delete {model}', function() {
+    $this->authenticate();
+    ${model} = {Model}::factory()->create();
+    $this->delete(route('app.{module}.delete', ${model}->id))->assertRedirect(route('app.{module}.index'));
+
+    $this->assertDatabaseCount('{module}', 0);
+});
+```
+
+--------------------------------
+
+TITLE: Set Used Module for CLI
+DESCRIPTION: Sets the module to be used in a CLI session.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/facade-methods
+
+LANGUAGE: php
+CODE:
+```
+Module::setUsed('name');
+```
+
+--------------------------------
+
+TITLE: Register Module Commands in Service Provider
+DESCRIPTION: Registers custom module commands within the `boot` method of a module's service provider. This makes the commands available for execution via the `php artisan` command. It takes an array of command class strings.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/module-console-commands
+
+LANGUAGE: php
+CODE:
+```
+$this->commands([
+    \Modules\Tickets\Console\ImportTicketsCommand::class,
+]);
+```
+
+--------------------------------
+
+TITLE: Generate Livewire Component with Custom View Path
+DESCRIPTION: Generates a Livewire component and allows specifying a custom path for its Blade view.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/livewire
+
+LANGUAGE: bash
+CODE:
+```
+php artisan module:make-livewire Pages/AboutPage Core --view=pages/about
+php artisan module:make-livewire Pages/AboutPage Core --view=pages.about
+```
+
+--------------------------------
+
+TITLE: Replace Placeholders in File - PHP
+DESCRIPTION: Replaces predefined placeholders within a file with corresponding values. Placeholders include module names and model names, with specific formatting for underscores and hyphens. Uses `file_put_contents` and `str_replace`.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: PHP
+CODE:
+```
+protected function replaceInFile($path)
+{
+    $name = $this->container['name'];
+    $model = $this->container['model'];
+    $types = [
+        '{module_}' => null,
+        '{module-}' => null,
+        '{Module}' => $name,
+        '{module}' => strtolower($name),
+        '{Model}' => $model,
+        '{model}' => strtolower($model)
+    ];
+
+    foreach($types as $key => $value) {
+        if (file_exists($path)) {
+
+            if ($key == "module_") {
+                $parts = preg_split('/(?=[A-Z])/', $name, -1, PREG_SPLIT_NO_EMPTY);
+                $parts = array_map('strtolower', $parts);
+                $value = implode('_', $parts);
+            }
+
+            if ($key == 'module-') {
+                $parts = preg_split('/(?=[A-Z])/', $name, -1, PREG_SPLIT_NO_EMPTY);
+                $parts = array_map('strtolower', $parts);
+                $value = implode('-', $parts);
+            }
+
+            file_put_contents($path, str_replace($key, $value, file_get_contents($path)));
+        }
+    }
+}
+```
+
+--------------------------------
+
+TITLE: Generate Service Provider
+DESCRIPTION: Creates a new service provider class for a specified module. Service providers are the central point of configuration for modules.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/artisan-commands
+
+LANGUAGE: bash
+CODE:
+```
+php artisan module:make-provider BlogServiceProvider Blog
+```
+
+--------------------------------
+
+TITLE: Rendering Assets with module_vite() in Layouts
+DESCRIPTION: Demonstrates how to use the module_vite() helper function within a Blade layout file to correctly reference compiled assets (SCSS and JS) generated by Vite for a specific module.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/compiling-assets
+
+LANGUAGE: blade
+CODE:
+```
+{{ module_vite('build-blog', 'resources/assets/sass/app.scss') }}
+{{ module_vite('build-blog', 'resources/assets/js/app.js') }}
+```
+
+--------------------------------
+
+TITLE: Overwrite Default Paths
+DESCRIPTION: Defines how to overwrite the default paths used by the package for modules, assets, and migrations. It's recommended to keep the default paths.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/configuration
+
+LANGUAGE: php
+CODE:
+```
+'paths' => [
+    'modules' => base_path('Modules'),
+    'assets' => public_path('modules'),
+    'migration' => base_path('database/migrations'),
+```
+
+--------------------------------
+
+TITLE: Copy Directory Contents - PHP
+DESCRIPTION: Copies the entire contents of a source directory to a target directory. It uses Symfony's Filesystem component's `mirror` method for efficient directory copying.
+
+SOURCE: https://laravelmodules.com/docs/12/resources/custom-module-generator
+
+LANGUAGE: PHP
+CODE:
+```
+protected function copy($path, $target)
+{
+    $filesystem = new SymfonyFilesystem;
+    if ($filesystem->exists($path)) {
+        $filesystem->mirror($path, $target);
+    }
+}
+```
+
+--------------------------------
+
+TITLE: Default Generator Paths Configuration in Laravel
+DESCRIPTION: This configuration array defines the default paths for various module components. The 'generate' flag determines if a specific component's directory will be created by the generator. Paths are relative to the Laravel project root.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/configuration
+
+LANGUAGE: php
+CODE:
+```
+'generator' => [
+    // app/
+    'channels' => ['path' => 'app/Broadcasting', 'generate' => false],
+    'command' => ['path' => 'app/Console', 'generate' => false],
+    'emails' => ['path' => 'app/Emails', 'generate' => false],
+    'event' => ['path' => 'app/Events', 'generate' => false],
+    'jobs' => ['path' => 'app/Jobs', 'generate' => false],
+    'listener' => ['path' => 'app/Listeners', 'generate' => false],
+    'model' => ['path' => 'app/Models', 'generate' => false],
+    'notifications' => ['path' => 'app/Notifications', 'generate' => false],
+    'observer' => ['path' => 'app/Observers', 'generate' => false],
+    'policies' => ['path' => 'app/Policies', 'generate' => false],
+    'provider' => ['path' => 'app/Providers', 'generate' => true],
+    'repository' => ['path' => 'app/Repositories', 'generate' => false],
+    'resource' => ['path' => 'app/Transformers', 'generate' => false],
+    'rules' => ['path' => 'app/Rules', 'generate' => false],
+    'component-class' => ['path' => 'app/View/Components', 'generate' => false],
+    // app/HTTP/
+    'controller' => ['path' => 'app/Http/Controllers', 'generate' => true],
+    'filter' => ['path' => 'app/Http/Middleware', 'generate' => false],
+    'request' => ['path' => 'app/Http/Requests', 'generate' => false],
+
+    // config/
+    'config' => ['path' => 'config', 'generate' => true],
+
+    // database/
+    'migration' => ['path' => 'database/migrations', 'generate' => false],
+    'seeder' => ['path' => 'database/seeders', 'generate' => false],
+    'factory' => ['path' => 'database/factories', 'generate' => false],
+
+    // lang/
+    'lang' => ['path' => 'lang', 'generate' => false],
+
+    // resource/
+    'assets' => ['path' => 'resources/assets', 'generate' => false],
+    'views' => ['path' => 'resources/views', 'generate' => true],
+    'component-view' => ['path' => 'resources/views/components', 'generate' => false],
+
+    // routes/
+    'routes' => ['path' => 'routes', 'generate' => true],
+
+    // tests/
+    'test-unit' => ['path' => 'tests/Unit', 'generate' => false],
+    'test-feature' => ['path' => 'tests/Feature', 'generate' => false],
+]
+```
+
+--------------------------------
+
+TITLE: Generate a module event service provider
+DESCRIPTION: Generates an event service provider class for a specific module.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/artisan-commands
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:make-event-provider EventServiceProvider Blog
+```
+
+--------------------------------
+
+TITLE: Configuring webpack.mix.js for Manifest Merging
+DESCRIPTION: Modifies the main webpack.mix.js file to include and enable the laravel-mix-merge-manifest functionality, allowing multiple Mix applications within modules to coexist.
+
+SOURCE: https://laravelmodules.com/docs/12/basic-usage/compiling-assets
+
+LANGUAGE: javascript
+CODE:
+```
+let mix = require('laravel-mix');
+ 
+ 
+/* Allow multiple Laravel Mix applications*/
+require('laravel-mix-merge-manifest');
+mix.mergeManifest();
+/*----------------------------------------*/
+ 
+mix.js('resources/assets/js/app.js', 'public/js')
+   .sass('resources/assets/sass/app.scss', 'public/css');
+```
+
+--------------------------------
+
+TITLE: Load Language Files in Laravel Module
+DESCRIPTION: This snippet illustrates how to load translation files for a module. It checks if a module-specific language directory exists and loads translations accordingly, supporting multi-language capabilities. Assumes a module named 'Blog'.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/module-resources
+
+LANGUAGE: php
+CODE:
+```
+$langPath = base_path('resources/lang/modules/blog');
+ 
+if (is_dir($langPath)) {
+    $this->loadTranslationsFrom($langPath, 'blog');
+} else {
+    $this->loadTranslationsFrom(__DIR__ .'/../lang', 'blog');
+}
+
+$langPath = base_path('resources/lang/modules/blog');
+
+if (is_dir($langPath)) {
+    $this->loadTranslationsFrom($langPath, 'blog');
+} else {
+    $this->loadTranslationsFrom(__DIR__ .'/../lang', 'blog');
+}
+```
+
+--------------------------------
+
+TITLE: Generate a module repository class
+DESCRIPTION: Generates a new repository class for a specific module, following the repository pattern.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/artisan-commands
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:make-repository PostRepository Blog
+```
+
+--------------------------------
+
+TITLE: Generate Controller
+DESCRIPTION: Creates a new controller class for a specified module. Supports creating plain controllers or resource controllers.
+
+SOURCE: https://laravelmodules.com/docs/12/advanced/artisan-commands
+
+LANGUAGE: php
+CODE:
+```
+php artisan module:make-controller PostsController Blog
+php artisan module:make-controller PostsController Blog --api
+php artisan module:make-controller PostsController Blog -p
+```
