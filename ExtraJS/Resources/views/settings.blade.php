@@ -7,7 +7,7 @@
         <div class="col-sm-10">
             <textarea
                 id="custom_code"
-                class="form-control"
+                class="form-control extrajs-textarea"
                 name="settings[extrajs.custom_code]"
                 rows="15"
                 placeholder="console.log('Hello from Extra JS');"
@@ -20,7 +20,7 @@
             @endif
 
             <p class="help-block">
-                {{ __('Enter JavaScript code to be injected into all pages (except settings pages). The code will be wrapped in a <script> tag.') }}
+                {{ __('Enter JavaScript code to be injected into all pages (except settings pages and modules list page). The code will be wrapped in a <script> tag.') }}
             </p>
         </div>
     </div>
@@ -33,3 +33,11 @@
         </div>
     </div>
 </form>
+
+<style>
+.extrajs-textarea {
+    font-family: monospace;
+    font-size: 1em;
+    height: calc(80vh - 16em) !important;
+}
+</style>
