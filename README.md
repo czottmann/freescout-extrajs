@@ -1,7 +1,7 @@
 # FreeScout Extra JS Module
 
 A minimal FreeScout module that allows administrators to inject custom
-JavaScript code into all FreeScout pages.
+JavaScript code into all [FreeScout](https://freescout.net/) pages.
 
 ## Features
 
@@ -97,8 +97,7 @@ ExtraJS/
 │   └── views/
 │       └── settings.blade.php  # Settings page template
 ├── composer.json               # Composer autoload configuration
-├── module.json                 # Module metadata
-└── README.md                   # This file
+└── module.json                 # Module metadata
 ```
 
 ## Troubleshooting
@@ -117,6 +116,21 @@ ExtraJS/
 - Be cautious with the JavaScript code you inject
 - Test thoroughly before using in production
 - Consider using Content Security Policy (CSP) headers if needed
+
+## Author
+
+Carlo Zottmann, <carlo@zottmann.dev>, https://c.zottmann.dev, https://github.com/czottmann.
+
+This project is neither affiliated with nor endorsed by FreeScout. I'm just a
+happy customer.
+
+> [!TIP]
+> I make Shortcuts-related macOS & iOS productivity apps like
+> [Actions For Obsidian](https://actions.work/actions-for-obsidian),
+> [Browser Actions](https://actions.work/browser-actions) (which adds Shortcuts
+> support for several major browsers), and
+> [BarCuts](https://actions.work/barcuts) (a surprisingly useful contextual
+> Shortcuts launcher). Check them out!
 
 ## License
 
