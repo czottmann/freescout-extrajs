@@ -54,7 +54,7 @@ JavaScript code into all FreeScout pages.
 3. Click **Save**
 
 The JavaScript code will be automatically injected into all pages except
-settings pages.
+settings pages and the modules page.
 
 ### Example Usage
 
@@ -80,10 +80,10 @@ The module uses FreeScout's Eventy action/filter system to inject JavaScript:
 
 1. Custom JS code is stored in the options table via
    `\Option::set('extrajs.custom_code', $code)`
-2. The ServiceProvider hooks into the `javascript` action
+2. The ServiceProvider hooks into the `layout.body_bottom` action
 3. On page load, the hook checks if the current path is not a settings page
-4. If valid, it outputs the stored custom JS code
-5. FreeScout wraps the output in a `<script>` tag automatically
+4. If valid, it echoes the stored custom JS inside its own `<script>` tag and
+   adds FreeScout's CSP nonce to keep the output compliant
 
 ## File Structure
 
