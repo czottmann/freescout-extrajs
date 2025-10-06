@@ -1,5 +1,5 @@
 {
-  "name": "freescout/extrajs",
+  "name": "czottmann/freescout-extrajs",
   "description": "Allows admins to inject custom JavaScript code into FreeScout pages",
   "type": "library",
   "license": "MIT",

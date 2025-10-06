@@ -3,10 +3,12 @@
   "alias": "extrajs",
   "description": "Allows admins to inject custom JavaScript code into FreeScout pages",
   "version": "1.0.0",
-  "detailsUrl": "",
+  "detailsUrl": "https://github.com/czottmann/freescout-extrajs",
   "author": "Carlo Zottmann",
   "authorUrl": "https://zottmann.dev",
   "license": "MIT",
   "active": 1,
-  "providers": ["Modules\\ExtraJS\\Providers\\ExtraJSServiceProvider"]
+  "providers": [
+    "Modules\\ExtraJS\\Providers\\ExtraJSServiceProvider"
+  ]
 }
