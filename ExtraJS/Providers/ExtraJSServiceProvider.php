@@ -87,10 +87,33 @@ class ExtraJSServiceProvider extends ServiceProvider
             "settings.section_settings",
             function ($settings, $section) {
                 if ($section == EXTRAJS_MODULE) {
-                    $settings["extrajs.custom_code"] = \Option::get(
-                        "extrajs.custom_code",
-                        "",
-                    );
+                    $js_blocks_data = \Option::get("extrajs.js_blocks");
+                    
+                    // Migrate from old custom_code if js_blocks doesn't exist
+                    if ($js_blocks_data === null) {
+                        $custom_code = \Option::get("extrajs.custom_code", "");
+                        if (!empty($custom_code)) {
+                            $js_blocks = [[
+                                'title' => 'Legacy Code',
+                                'code' => $custom_code
+                            ]];
+                        } else {
+                            $js_blocks = [];
+                        }
+                        // Save the new format and clean up old option
+                        $json_data = json_encode($js_blocks, JSON_THROW_ON_ERROR);
+                        \Option::set("extrajs.js_blocks", $json_data);
+                        \Option::remove("extrajs.custom_code");
+                    } else {
+                        // Handle both string and array cases
+                        if (is_array($js_blocks_data)) {
+                            $js_blocks = $js_blocks_data;
+                        } else {
+                            $js_blocks = json_decode($js_blocks_data, true) ?: [];
+                        }
+                    }
+                    
+                    $settings["extrajs.js_blocks"] = $js_blocks;
                 }
                 return $settings;
             },
@@ -119,10 +142,24 @@ class ExtraJSServiceProvider extends ServiceProvider
                     return $request;
                 }
 
-                \Option::set(
-                    "extrajs.custom_code",
-                    $request->input("settings.extrajs.custom_code", ""),
-                );
+                $js_blocks = $request->input("settings.extrajs.js_blocks", []);
+                
+                // Validate and clean the data
+                $clean_blocks = [];
+                if (is_array($js_blocks)) {
+                    foreach ($js_blocks as $block) {
+                        if (is_array($block) && isset($block['code'])) {
+                            $clean_blocks[] = [
+                                'title' => $block['title'] ?? '',
+                                'code' => $block['code'] ?? ''
+                            ];
+                        }
+                    }
+                }
+                
+                // Store as JSON string, not array
+                $json_data = json_encode($clean_blocks, JSON_THROW_ON_ERROR);
+                \Option::set("extrajs.js_blocks", $json_data);
 
                 return $request;
             },
@@ -136,15 +173,49 @@ class ExtraJSServiceProvider extends ServiceProvider
             function () {
                 // Don't inject on settings pages
                 if (strpos(request()->path(), "app-settings") === false && strpos(request()->path(), "modules/list") === false) {
-                    $custom_code = \Option::get("extrajs.custom_code", "");
+                    // Check for migration first
+                    $js_blocks_data = \Option::get("extrajs.js_blocks");
+                    
+                    if ($js_blocks_data === null) {
+                        // Migrate from old format on-the-fly for injection
+                        $custom_code = \Option::get("extrajs.custom_code", "");
+                        if (!empty($custom_code)) {
+                            $js_blocks = [[
+                                'title' => 'Legacy Code',
+                                'code' => $custom_code
+                            ]];
+                            // Save new format and clean up
+                            $json_data = json_encode($js_blocks, JSON_THROW_ON_ERROR);
+                            \Option::set("extrajs.js_blocks", $json_data);
+                            \Option::remove("extrajs.custom_code");
+                        } else {
+                            $js_blocks = [];
+                        }
+                    } else {
+                        // Handle both string and array cases
+                        if (is_array($js_blocks_data)) {
+                            $js_blocks = $js_blocks_data;
+                        } else {
+                            $js_blocks = json_decode($js_blocks_data, true) ?: [];
+                        }
+                    }
 
-                    if (!empty($custom_code)) {
+                    $all_code = "";
+                    foreach ($js_blocks as $block) {
+                        if (!empty($block['code'])) {
+                            $title = !empty($block['title']) ? $block['title'] : 'Untitled Block';
+                            $all_code .= "/* " . $title . " */\n";
+                            $all_code .= $block['code'] . "\n\n";
+                        }
+                    }
+
+                    if (!empty(trim($all_code))) {
                         $nonce = \Helper::cspNonce();
                         echo '<script type="text/javascript" nonce="' .
                             $nonce .
                             '">' .
                             "\n";
-                        echo $custom_code . "\n";
+                        echo $all_code;
                         echo "</script>";
                     }
                 }

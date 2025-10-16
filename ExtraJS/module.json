@@ -2,7 +2,7 @@
   "name": "Extra JS",
   "alias": "extrajs",
   "description": "Allows admins to inject custom JavaScript code into FreeScout pages",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "detailsUrl": "https://github.com/czottmann/freescout-extrajs",
   "author": "Carlo Zottmann",
   "authorUrl": "https://zottmann.dev",

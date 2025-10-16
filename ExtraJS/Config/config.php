@@ -3,6 +3,6 @@
 return [
     'name' => 'ExtraJS',
     'options' => [
-        'custom_code' => ['default' => ''],
+        'js_blocks' => ['default' => '[]'],
     ],
 ];
